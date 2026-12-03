@@ -1,10 +1,21 @@
 # YGOPro Analytics
 
-YGOPro Analytics is a proposed headless Yu-Gi-Oh! deck analysis platform powered by Fluorohydride’s OCGCore. It will use reproducible duels to support Python-based statistical analysis, combo discovery, inference about deck composition from partial observations, and deck optimization under explicit format constraints.
+YGOPro Analytics is a proposed headless Yu-Gi-Oh! deck analysis platform powered by Fluorohydride’s OCGCore. It will use reproducible duels to support Python-based statistical analysis, combo discovery, inference about deck composition from partial observations, planning backward from target end boards, and deck optimization under explicit format constraints.
 
 ## Current status
 
-Phase 0 documents the source assessment, upstream pins, and native build plan. The assessment built the pinned engine on Linux x86-64 and exercised it through the first decision and an integer response with synthetic card records. A complete duel with real cards and effects remains the next acceptance milestone. The platform implementation, Python interface, and analytics are planned work. See the [build log](docs/build_log.md) for the evidence and its limits.
+Phase 1 includes a Linux-native fixture host. The fixture completes a real-card duel under Master Rule 2020, resolves Lua effects, checks both seats’ observations, and replays the recorded decisions byte for byte. The fixture uses a custom, small deck and LP profile. Python integration and analysis remain planned work. [Build evidence and limits](docs/build_log.md)
+
+## Run the fixture on Linux
+
+Use Bash, Git, curl, tar, unzip, GNU coreutils, GNU Make, and a GCC-compatible C/C++ toolchain.
+
+```bash
+make inputs
+make -j2 check
+```
+
+The test writes a private trace, response history, and compatibility listing under `build/fixture.*`. The private trace includes both players’ hidden information and is for local verification. Use the host’s seat-specific observation projection for policy input.
 
 ## Scope
 
@@ -22,6 +33,7 @@ The proposed platform runs offline without the YGOPro desktop client. A native h
 | [Technical risks](docs/technical_risks.md) | Known risks and open decisions |
 | [Licensing](docs/licensing.md) | Source and asset obligations |
 | [Roadmap](docs/roadmap.md) | Phase gates and acceptance criteria |
-| [Build log](docs/build_log.md) | Phase 0 verification evidence |
+| [Build log](docs/build_log.md) | Phase 0 and Phase 1 verification evidence |
+| [Fixture compatibility](docs/card_script_compatibility.md) | Real-card script coverage and effect results |
 
 This repository carries an [MIT license](LICENSE). Upstream components and card data have separate terms.

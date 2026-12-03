@@ -9,7 +9,7 @@
 | Runtime evidence, limited scope | MyCard candidate passed schema checks, but static matching found 978 script-eligible rows without corresponding files at the pinned script revision. | Reconcile the catalog, or constrain early fixtures to a verified subset and validate generated cards. |
 | Source-verified | Rule 5 is Master Rule 2020. Deck validity depends on host-side format and card-pool policy. | Pin region, date, banlist and errata. Report each experiment under its explicit profile. |
 | Proposed | Lua scripts and native faults can stall or invalidate a worker. | Pin script inputs, capture faults and diagnostics, and enforce worker time and memory limits. |
-| Open | Most real-card effects, full terminal handling, byte-response coverage, and Windows/macOS ABI remain unverified. | Complete native fixture and platform acceptance gates before Python integration. |
+| Open | The fixture verifies terminal handling and byte responses for its own protocol subset. Other effects and prompts, general deck support, and Windows/macOS ABI remain unverified. | Expand protocol and platform coverage as later host requirements warrant. |
 | Open | Platform packaging must account for GPL scripts and card data rights. | Resolve distribution model and asset provenance before releasing an engine/data bundle. |
 
 [Engine API](engine_api.md) · [Evidence and limits](build_log.md) · [Licensing](licensing.md)

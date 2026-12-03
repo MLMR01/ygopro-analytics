@@ -16,7 +16,8 @@
 | Mandatory for compilation | Core root translation units and headers, C++14-capable toolchain, Lua headers and runtime sources compiled as C++, platform C/C++ runtime |
 | Mandatory for real-card execution | Native host, compatible card records, `script/constant.lua`, `utility.lua`, `procedure.lua`, and required `c<code>.lua` scripts |
 | Optional for host features | SQLite for direct `.cdb` reads, `.ydk` import, `lflist.conf` for a format policy, `strings.conf` for display, and liblzma for compatible compressed `.yrp` replay support |
-| Optional build tooling | Premake 5 beta 7 for the upstream CI recipe. A project-owned build can use CMake instead. |
+| Phase 1 fixture build | GNU Make and Bash orchestrate GCC, Git, curl, tar, unzip, and GNU coreutils. The fixture reads the pinned MyCard database with SQLite 3.50.4. The shared core target itself has no SQLite dependency. |
+| Optional build tooling | Premake 5 beta 7 reproduces the upstream CI recipe. |
 | Optional references | `gframe/data_manager.cpp`, `deck_manager.cpp`, `single_duel.cpp`, `single_mode.cpp`, `replay_mode.cpp`, `duelclient.cpp`, and `client_card.cpp` |
 | Excluded from the offline target | Desktop executable, modified Irrlicht, FreeType, JPEG/PNG/zlib, OpenGL and OS window libraries, DirectX, libevent and thread support, miniaudio and Ogg/Opus/Vorbis, fonts, textures, card images, and sound |
 

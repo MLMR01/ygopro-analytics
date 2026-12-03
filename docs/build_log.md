@@ -1,8 +1,8 @@
-# Phase 0 build log
+# Build log
 
-## Current project status
+## Phase 0 status at the documentation handoff
 
-The source assessment and native smoke test were performed in a separate assessment workspace. This repository records the evidence and plan. The documentation initialization did not download engine dependencies or rerun the build. There is no checked-in build target, native host, or Python implementation.
+The source assessment and native smoke test were performed in a separate assessment workspace. This repository records the evidence and plan. The documentation initialization did not download engine dependencies or rerun the build. At the Phase 0 handoff there was no checked-in build target, native host, or Python implementation.
 
 ## Native build evidence
 
@@ -27,3 +27,69 @@ The assessment inspected [MyCard’s zh-CN snapshot](https://github.com/mycard/y
 - A static comparison applying the core’s script eligibility and alternate-art code resolution found 978 eligible rows without a matching file in the pinned script set. This checks file presence and schema compatibility. Runtime script compatibility and distribution rights remain unresolved.
 
 The first native milestone is a complete real-card fixture duel under a pinned profile, with a decoded win, response coverage, and a reproducible trace.
+
+## Phase 1 verification
+
+Phase 1 starts from `main` at `27bff00a272d197d242166c954b65cc41b011179`. The [input lock](../upstream.lock) records the tested engine and script Git revisions, catalog Git revision and checksum, and the SHA-256 checksums of the Lua 5.4.8 and SQLite 3.50.4 archives. Both freshly fetched Git input trees were clean after the build and tests. No upstream source files were edited.
+
+### Commands and results
+
+The following commands used the newly populated input directory and a separate output directory. The executable and protocol tests built on Linux x86-64 with GCC 14.2.0 (Debian 14.2.0-19).
+
+```bash
+make inputs INPUTS=/workspace/work/phase1-inputs
+make -j2 check INPUTS=/workspace/work/phase1-inputs
+sha256sum build/libocgcore.so
+```
+
+A fresh Alpine 3.22 Linux x86-64 container used image `alpine@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f`. It mounted the project and verified inputs read-only, and mounted a fresh output directory. The container installed its own toolchain and ran:
+
+```bash
+apk add --no-cache g++ make bash file binutils
+g++ --version
+make BUILD=/out INPUTS=/inputs core
+file /out/libocgcore.so
+nm -D --defined-only /out/libocgcore.so
+ldd /out/libocgcore.so
+```
+
+The container compiled a new x86-64 ELF shared library with Alpine GCC 14.2.0 and musl. `nm` confirmed `create_duel_v2`, `process`, `query_field_info`, and `set_responseb`. `ldd` showed musl, `libstdc++` and `libgcc_s`. The Alpine library SHA-256 was `bf9baa8e880b0ce0882fcb2edac40e0b8f7d8446496124edb4aad93fef3c3c26`. The Debian library SHA-256 was `1e8bc4273f08acfc83aa935a1fe67ea7c074eb18ba7ebe808df976f49c461254`. Build hashes identify these binaries. Trace equivalence is a runtime check.
+
+The full suite also ran in a fresh container at the same Alpine image digest. From `/tmp`, it installed the test prerequisites, marked only the two read-only input repositories as safe, and ran:
+
+```bash
+apk add --no-cache g++ make bash git coreutils
+git config --global --add safe.directory /inputs/core
+git config --global --add safe.directory /inputs/scripts
+make -C /project -j2 BUILD=/out INPUTS=/inputs check
+```
+
+Record and replay matched on Alpine. All three output checksums also matched the Debian run for this fixture.
+
+### Native acceptance evidence
+
+| Check | Result |
+| --- | --- |
+| Real database and scripts | Seven catalog-backed cards loaded. The three Lua helpers and three applicable card scripts were available and loaded. See the [compatibility report](card_script_compatibility.md). |
+| Integer and byte responses | 16 integer responses and five byte responses passed. The target-selection payload `0100` selected one candidate at index zero. The other byte responses were placements. |
+| Lua effects and terminal event | Axe of Despair equipped to Gargoyle and raised its uncached queried ATK from 1,000 to 2,000. Ookazi dealt 800 damage. The decoder observed `MSG_WIN` with winner 0 and LP-depletion reason 1. The field query confirmed seat 1 at 0 LP. |
+| Defensive decoding | Parsed 53 records across 21 distinct message IDs. Decoder tests passed for multi-record batches, malformed ranges and seats, truncated records, and unsupported IDs. |
+| Visibility | Both seats saw opening hand counts. Each saw its own hand identities and neither saw the other hand or either deck’s hidden identities. The same set slot exposed Sparks to seat 0 and only occupancy and position to seat 1. Both could observe the face-up equipped monster. |
+| Determinism | Separate recording and replay processes used the same binary, catalog, scripts, ordered deck contents, rule, seeds and response sequence. Trace, responses and compatibility listing matched byte for byte with `cmp`. |
+| Negative replay and data cases | The harness rejected tampered integer and byte histories, histories with missing or trailing decisions, and a missing mandatory script. |
+
+Recorded SHA-256 values:
+
+| Output | SHA-256 |
+| --- | --- |
+| Private trace | `7562eebd364c46015a56e51904a4cd4ef0ce37a1f63fb655b30277f076e8e38b` |
+| Response history | `8ebc2bd09bed1c12eafc8b43aa786404fda5cebbea52d65de14e652c4c053a5c` |
+| Compatibility listing | `1727116d40f2fc887c6c0d08900a4b0e0c44875c04954bf2cc937d3a91f9276e` |
+
+### Failures and limits
+
+- The first fresh GCC image could not start because the Docker VFS exhausted disk space. A Debian slim attempt could not provision compiler packages through the environment proxy. The Alpine build succeeded using the configured proxy CA.
+- The first live spell-set prompt used a placement count of zero, which this ABI permits for cancelable positioning. Inspection of the pinned response validator showed that one legal placement is accepted. The fixture now chooses that placement and the duel passes.
+- The first full Alpine test setup ran Git configuration inside a mounted linked worktree whose common Git directory was outside the container. The retry configured Git from `/tmp` and ran Make from the project directory.
+- The native host implements one scripted policy for a small, custom non-tournament fixture, one active duel per process, and the fixture’s protocol subset. It fails closed on unknown engine messages. Its private trace includes all raw events and both seat projections and must not be shared as a seat observation.
+- Windows and macOS, broad card coverage, large queries, and advanced deck legality are outside the evidence. No Python integration or statistical analysis was added. Linux GitHub Actions is defined in [native.yml](../.github/workflows/native.yml).

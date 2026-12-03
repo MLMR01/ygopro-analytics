@@ -1,6 +1,6 @@
 # Proposed system architecture
 
-This design follows the verified standalone core build and the interfaces described in [Engine API](engine_api.md). The components and directories below describe future work.
+This design follows the verified standalone core build and the interfaces described in [Engine API](engine_api.md). Phase 1 implements the fixture in `native/fixture.cpp`, the bounded decoder in `native/protocol.cpp`, and the pinned Linux build in `Makefile`. The layout below describes the longer-term organization.
 
 ```text
 Decks + format profile + pinned catalog + pinned scripts
@@ -29,7 +29,7 @@ Decks + format profile + pinned catalog + pinned scripts
 ## Proposed repository layout
 
 ```text
-CMakeLists.txt     Project-owned native build
+Makefile          Project-owned native build
 upstream.lock      Core and scripts commits, Lua checksum, toolchain baseline
 third_party/       Pinned upstream sources and notices
 native/host/       Duel lifecycle, data callbacks, prompt handling

@@ -2,7 +2,7 @@
 
 ## Baseline
 
-The first target is a Linux x86-64 shared library. The pinned core compiled with GCC 14.2 and Lua 5.4.8 in Phase 0. The commands below describe a future reproducible build from already staged sources. A project-owned CMake definition is proposed. The checked-in upstream CMake file relies on an external `AutoFiles` helper. The standalone Premake recipe and CI provide the build reference. [Standalone CI](https://github.com/Fluorohydride/ygopro-core/blob/e5ce3178a7d78d3d31de0ef40993cb83b34772ce/.github/workflows/build.yml)
+The first target is a Linux x86-64 shared library. The pinned core compiled with GCC 14.2 and Lua 5.4.8 in Phase 0. Phase 1 uses the project-owned [Makefile](../Makefile) and [input lock](../upstream.lock). The Phase 0 compilation method below remains available for comparison. The checked-in upstream CMake file relies on an external `AutoFiles` helper. The standalone Premake recipe and CI provide the build reference. [Standalone CI](https://github.com/Fluorohydride/ygopro-core/blob/e5ce3178a7d78d3d31de0ef40993cb83b34772ce/.github/workflows/build.yml)
 
 1. Verify parent, core, scripts, Lua checksum, compiler and target architecture against the [dependency inventory](dependency_inventory.md). Record card catalog, formats and banlists separately.
 2. Compile all core root C++ translation units using C++14. Compile Lua sources as C++ and exclude `lua.c`, `luac.c`, `linit.c` and `onelua.c`. Use PIC and `LUA_USE_LINUX` for the Linux shared build. Export the functions marked by `OCGCORE_API`. Keep objects and generated files outside source trees.
@@ -27,4 +27,4 @@ nm -D --defined-only core-build/libocgcore.so
 ldd core-build/libocgcore.so
 ```
 
-Windows and macOS builds and cross-platform replay equivalence remain open. There is no implementation build target in this repository during Phase 0. [Build log](build_log.md)
+Windows and macOS builds and cross-platform replay equivalence remain open. Use `make inputs` followed by `make -j2 check` for the Linux fixture. Set `INPUTS` and `BUILD` to use a separately verified input or output directory. [Build log](build_log.md)
