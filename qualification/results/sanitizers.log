@@ -1,0 +1,10 @@
+"build/sanitize/protocol-test"
+protocol: multi-record decoding and malformed-record rejection passed
+bash tests/fixture.sh "build/sanitize/duel-fixture" "build/inputs" "build/sanitize"
+build/inputs/cards.cdb: OK
+winner=0 reason=1 attack=2000 damage=800 integer_responses=16 byte_responses=5 target_response=verified
+winner=0 reason=1 attack=2000 damage=800 integer_responses=16 byte_responses=5 target_response=verified
+7562eebd364c46015a56e51904a4cd4ef0ce37a1f63fb655b30277f076e8e38b  build/sanitize/fixture.BNIBpW/record.trace
+8ebc2bd09bed1c12eafc8b43aa786404fda5cebbea52d65de14e652c4c053a5c  build/sanitize/fixture.BNIBpW/record.responses
+1727116d40f2fc887c6c0d08900a4b0e0c44875c04954bf2cc937d3a91f9276e  build/sanitize/fixture.BNIBpW/record.compat
+fixture: replay, both seat views, protocol coverage, and negative checks passed (build/sanitize/fixture.BNIBpW)

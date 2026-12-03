@@ -93,3 +93,7 @@ Recorded SHA-256 values:
 - The first full Alpine test setup ran Git configuration inside a mounted linked worktree whose common Git directory was outside the container. The retry configured Git from `/tmp` and ran Make from the project directory.
 - The native host implements one scripted policy for a small, custom non-tournament fixture, one active duel per process, and the fixture’s protocol subset. It fails closed on unknown engine messages. Its private trace includes all raw events and both seat projections and must not be shared as a seat observation.
 - Windows and macOS, broad card coverage, large queries, and advanced deck legality are outside the evidence. No Python integration or statistical analysis was added. Linux GitHub Actions is defined in [native.yml](../.github/workflows/native.yml).
+
+## Phase 1.1 independent qualification
+
+The independent audit reproduced the merged fixture and exercised repeated replay, randomized opening orders, lifecycle stress, sanitizer instrumentation and protocol conformance. Its release decision and qualifications apply to the proposed external interface. [Qualification report and traceability matrix](phase_1_qualification.md)
