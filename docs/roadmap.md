@@ -7,7 +7,8 @@
 | 2 · Python integration | Stable host boundary and trace ingestion | Python drives the native fixture and receives versioned events, results and structured errors. Fixture coverage verifies lifecycle ownership and seat visibility. |
 | 3 · Statistical analysis | Reproducible batch experiments and metrics | Fixed inputs reproduce estimates within documented statistical tolerances. Outputs identify sample counts, uncertainty, rules and data versions. |
 | 4 · Combo discovery | Search over legal action sequences using reproducible branching | Search returns replayable legal lines for labeled scenarios. Record compute budgets, path costs and depth limits. |
-| 5 · Reverse deck engineering | Infer candidate deck compositions from partial observations | Evaluate on held-out known decks using seat-visible evidence. Report ambiguity and compare against a stated baseline. |
+| 5 · Deck-list inference | Infer unknown opponent deck compositions from partial, seat-visible observations | Evaluate candidate lists and uncertainty against held-out known decks and a stated baseline. |
+| 5 · Target-board planning | Work backward from a specified end board to candidate prerequisites and action sequences | Validate candidate sequences by replaying them forward from explicit starting resources. Report unmatched targets and search limits. |
 | 6 · Deck optimization | Search under card pool, banlist and deck construction constraints | Validate all returned lists against the profile and compare results with baselines on held-out seeds and matchups. |
 
-Phase 0 is the current scope. Phase 1 begins after explicit authorization. The [technical risks](technical_risks.md) identify decisions that can affect later acceptance gates.
+Phase 1 covers the native fixture and its verification. Phases 2 onward remain future work. The [technical risks](technical_risks.md) identify decisions that can affect later acceptance gates.
