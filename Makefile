@@ -44,3 +44,13 @@ $(BUILD)/duel-worker: native/worker/main.cpp native/host.h native/protocol.cpp n
 		native/worker/main.cpp native/protocol.cpp "$(BUILD)/sqlite.o" -L "$(BUILD)" -locgcore -Wl,-rpath,'$$ORIGIN' -pthread -lm -o "$@"
 
 all: $(BUILD)/duel-worker
+
+$(BUILD)/foundational-protocol-test: tests/foundational_protocol.cpp native/protocol.cpp native/protocol.h $(CORE)/common.h Makefile | $(BUILD)
+	$(CXX) -std=c++17 -O2 -Wall -Wextra -Werror -I native -isystem "$(CORE)" tests/foundational_protocol.cpp native/protocol.cpp -o "$@"
+
+.PHONY: check-foundational
+check-foundational: $(BUILD)/duel-worker $(BUILD)/foundational-protocol-test
+	"$(BUILD)/foundational-protocol-test"
+	python3 qualification/foundational/run.py "$(BUILD)/duel-worker" "$(INPUTS)" --output "$(BUILD)/foundational.json"
+
+check: check-foundational

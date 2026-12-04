@@ -33,6 +33,7 @@ struct Candidate {
     uint32_t code{};
     uint32_t location{};
     bool forced{};
+    uint8_t parameter{};
 };
 
 struct Event {

@@ -1,0 +1,45 @@
+{
+  "classification": "executed environment and source/input identity; not additional gameplay coverage",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.",
+  "python_test_runner": "3.12.14",
+  "base_commit": "5cd6f27d144342c1b5c008a283977a4b291ac54d",
+  "pins": {
+    "CORE_COMMIT": "e5ce3178a7d78d3d31de0ef40993cb83b34772ce",
+    "SCRIPTS_COMMIT": "cfbb14cdbf7b2095db543f2620eb2e88b0fb9220",
+    "LUA_VERSION": "5.4.8",
+    "LUA_SHA256": "4f18ddae154e793e46eeab727c59ef1c0c0c2b744e7b94219710d76f530629ae",
+    "SQLITE_RELEASE": "3500400",
+    "SQLITE_SHA256": "1d3049dd0f830a025a53105fc79fd2ab9431aea99e137809d064d8ee8356b032",
+    "CATALOG_COMMIT": "91d921597cbef26a8acccc6e07921989b3829b6d",
+    "CATALOG_SHA256": "549e2ba224b0e30cb177181d1f4da9aa84c874d21096352402a1e84d2ffdce19"
+  },
+  "core_tree": "",
+  "scripts_tree": "",
+  "sources": {
+    "Makefile": "dd8be50d523841f4c345dad7c9d82fc5b4da1100700348bee71fe02f021efb94",
+    "native/fixture.cpp": "1c68322c32d02d08882f66185bf24997ec4d9284dfcad053819ca04b141a46d1",
+    "native/host.h": "8a750486f371afb55d5dde7fc15e99e9727637f2ff46f4a89f5b8ff2a331562e",
+    "native/protocol.cpp": "eac056be810be24d763715a9fdf1306d550e82622f894a3c4d3db7bf44677187",
+    "native/protocol.h": "dc4a998ba0ad2f1bad6c2625bb40a3e0f11e8b68e4c9925527d9d62c7be6312b",
+    "native/worker/main.cpp": "075787dbb67f60217fc8493f6f5ef4b70f90c33a206ad41d8c4158a58ff0970a",
+    "qualification/foundational/evidence.py": "a25c68f1d1ac28b40095987cb4e7b57cdbc5fb18d425b3ab94fff40fd06c0f03",
+    "qualification/foundational/run.py": "746808dcf7d88b1327c082dee44ce8d1f8ffa636cea8c177144ed28afaa55790",
+    "qualification/foundational/wire.py": "429c84449c06eb927b7d393a4b653135d8bdc88afd7705a8f313d2e2ccd126e6",
+    "tests/fixture.sh": "9c7eda04958fb0a9744252aa34e22e0701822905fcda1900b39ff7dd7d8fcc74",
+    "tests/foundational_protocol.cpp": "02441d27b56481bfc4224d19f705ed033363d8361ffb635f5b2f75d3aa74e3d1",
+    "tests/protocol.cpp": "38b76087079a8326c4b904af327d9d2a15cffe44921185222ca2ff287eb1f59a",
+    "tests/worker.py": "fb474abdfe1725b019ed5804ad6dd21cf33194192c7a180a4d4df83a3631768d",
+    "upstream.lock": "3f89118a3f7b47b8f099cab8c9a1fd6f8adafb68a6da755996647f4d5cf403b1"
+  },
+  "artifacts": {
+    "build/duel-worker": "be4a2008f916f044db997853eca47af263c12498fb8bcdf0e4f4cd01048be839",
+    "build/libocgcore.so": "1e8bc4273f08acfc83aa935a1fe67ea7c074eb18ba7ebe808df976f49c461254",
+    "build/inputs/cards.cdb": "549e2ba224b0e30cb177181d1f4da9aa84c874d21096352402a1e84d2ffdce19"
+  },
+  "rulebook": {
+    "url": "https://www.yugioh-card.com/en/downloads/rulebook/SD_RuleBook_EN_10.pdf",
+    "sha256": "82be14641b2b7940467034a5b14b0d4037835831866537738d34fd9df5a0f444",
+    "scope": "Only foundational rules; Master Rule 2020 remains the engine profile. No Extra Deck claims."
+  }
+}

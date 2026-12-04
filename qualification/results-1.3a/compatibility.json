@@ -1,0 +1,432 @@
+{
+  "catalog_sha256": "549e2ba224b0e30cb177181d1f4da9aa84c874d21096352402a1e84d2ffdce19",
+  "helpers": {
+    "constant.lua": "b7afb1c004312e603d2367921483379fada9ac00bf5e92f7f227a5252999879a",
+    "utility.lua": "24ebf20bdea154a4468e89f6c239d09bd100a202524823a73c67200210812665",
+    "procedure.lua": "551b54c2ea87b40e5cce791a3e09ba17c6b2bead74f14dbae9e3eb6deb72fb97"
+  },
+  "cards": [
+    {
+      "code": 5758500,
+      "catalog_name": "魂之解放",
+      "alias": 0,
+      "type": 2,
+      "level": 0,
+      "atk": 0,
+      "defense": 0,
+      "text_sha256": "8dcbde005ebab9e7602b9f1b47f2255d72031d88ced6bdaf7c92a8e5831b563b",
+      "script_sha256": "77cabc89b529931542fd5062474df6dc58f5d81b6dd1c12b6af77569712d3066",
+      "script_requirement": "required",
+      "fixtures": [
+        "FND-10"
+      ]
+    },
+    {
+      "code": 12580477,
+      "catalog_name": "雷击",
+      "alias": 0,
+      "type": 2,
+      "level": 0,
+      "atk": 0,
+      "defense": 0,
+      "text_sha256": "103971ed27fe9210917ed7752c8510cd9ff2856d0eecdb2e62c3723a798abdf2",
+      "script_sha256": "d75914060b33f363af710d745e85161e18275fd798a6aa3d68cc45ebe40182c0",
+      "script_requirement": "required",
+      "fixtures": [
+        "FND-09",
+        "FND-10",
+        "FND-09-N"
+      ]
+    },
+    {
+      "code": 15303296,
+      "catalog_name": "石像怪",
+      "alias": 0,
+      "type": 17,
+      "level": 3,
+      "atk": 1000,
+      "defense": 500,
+      "text_sha256": "ada408257a707318c6b893a87327071a9431f2a57f6e19df6b3c67f7f79e99a2",
+      "script_sha256": null,
+      "script_requirement": "normal/token exemption",
+      "fixtures": [
+        "FND-01",
+        "FND-02",
+        "FND-03",
+        "FND-04",
+        "FND-05",
+        "FND-06",
+        "FND-09",
+        "FND-10",
+        "FND-11",
+        "FND-12",
+        "FND-13",
+        "FND-14",
+        "FND-06-N",
+        "FND-09-N",
+        "FND-11-N",
+        "FND-14-N"
+      ]
+    },
+    {
+      "code": 19523799,
+      "catalog_name": "昼夜的大火灾",
+      "alias": 0,
+      "type": 2,
+      "level": 0,
+      "atk": 0,
+      "defense": 0,
+      "text_sha256": "dc172d63c6585d9cecd38ed2c95c69b71224c208dc8febf586264edebd07f28d",
+      "script_sha256": "546ba96b86a0f011d7c03f952ccd032be15ed51dc7e9891f707da6146642e860",
+      "script_requirement": "required",
+      "fixtures": [
+        "FND-01",
+        "FND-02",
+        "FND-03",
+        "FND-04",
+        "FND-05",
+        "FND-06",
+        "FND-07",
+        "FND-08",
+        "FND-09",
+        "FND-10",
+        "FND-11",
+        "FND-12",
+        "FND-13",
+        "FND-14",
+        "FND-05-N",
+        "FND-06-N",
+        "FND-07-N",
+        "FND-08-N",
+        "FND-09-N",
+        "FND-11-N",
+        "FND-14-N"
+      ]
+    },
+    {
+      "code": 32807846,
+      "catalog_name": "增援",
+      "alias": 0,
+      "type": 2,
+      "level": 0,
+      "atk": 0,
+      "defense": 0,
+      "text_sha256": "d6037aa9509046e0d1eea6d3acbca19c303397b1224fdac0f255b1890d2790f7",
+      "script_sha256": "3d937f799a214f4cbc509efdac88121ae2f4c785785ae655fc42ef142cad84b3",
+      "script_requirement": "required",
+      "fixtures": [
+        "FND-07",
+        "FND-07-N"
+      ]
+    },
+    {
+      "code": 46986414,
+      "catalog_name": "黑魔术师",
+      "alias": 0,
+      "type": 17,
+      "level": 7,
+      "atk": 2500,
+      "defense": 2100,
+      "text_sha256": "4138a9a3c8081bc440eab80aedfa311a1c54815253b0614b0c6d4f023a414f7f",
+      "script_sha256": null,
+      "script_requirement": "normal/token exemption",
+      "fixtures": [
+        "FND-01",
+        "FND-02",
+        "FND-03",
+        "FND-04",
+        "FND-05",
+        "FND-06",
+        "FND-07",
+        "FND-08",
+        "FND-09",
+        "FND-10",
+        "FND-11",
+        "FND-12",
+        "FND-13",
+        "FND-14",
+        "FND-05-N",
+        "FND-06-N",
+        "FND-07-N",
+        "FND-08-N",
+        "FND-09-N",
+        "FND-11-N",
+        "FND-14-N"
+      ]
+    },
+    {
+      "code": 53347303,
+      "catalog_name": "青眼光龙",
+      "alias": 0,
+      "type": 33554465,
+      "level": 10,
+      "atk": 3000,
+      "defense": 2500,
+      "text_sha256": "c9765468e20ed6c9f0327f99d2af5d60d84571288255ff4256f54ea0946e92c9",
+      "script_sha256": "53ac22ea9795b23b471d4b5625cb73214f51899bba218a8f510d25b505ed3084",
+      "script_requirement": "required",
+      "fixtures": [
+        "FND-05-N"
+      ]
+    },
+    {
+      "code": 54652250,
+      "catalog_name": "食人虫",
+      "alias": 0,
+      "type": 2097185,
+      "level": 2,
+      "atk": 450,
+      "defense": 600,
+      "text_sha256": "90d377d43465a3cf84fa5905c43ae3996daed13de40d166057cde327936cd39c",
+      "script_sha256": "7c574ce4414baf62e1501e1cc09eb6485695cb00d032424440988e5ed6eb2f02",
+      "script_requirement": "required",
+      "fixtures": [
+        "FND-04"
+      ]
+    },
+    {
+      "code": 55144522,
+      "catalog_name": "强欲之壶",
+      "alias": 0,
+      "type": 2,
+      "level": 0,
+      "atk": 0,
+      "defense": 0,
+      "text_sha256": "6357c8de17bd4cbc82305dd5cc11ecf6e4f9e9d8234e200b7cc201d60c45db7c",
+      "script_sha256": "eaf213d20c56c07bcdcf7d3a4f662b8fa9a8e1ac666be7d1a17131dc13c26030",
+      "script_requirement": "required",
+      "fixtures": [
+        "FND-08",
+        "FND-08-N"
+      ]
+    },
+    {
+      "code": 68473226,
+      "catalog_name": "硬甲龙",
+      "alias": 0,
+      "type": 33,
+      "level": 4,
+      "atk": 1500,
+      "defense": 800,
+      "text_sha256": "eca1da69538426a2b4607fe473e9a0b592d5015a81b8bbb5dc8e05e572495abd",
+      "script_sha256": "5db02a7493cefd667483b75b4d4d5fb106baf41e9768577571ce255bf473023b",
+      "script_requirement": "required",
+      "fixtures": [
+        "FND-09-N"
+      ]
+    },
+    {
+      "code": 70095154,
+      "catalog_name": "电子龙",
+      "alias": 0,
+      "type": 33,
+      "level": 5,
+      "atk": 2100,
+      "defense": 1600,
+      "text_sha256": "7c880890ef45bac32dc307284d3a1303578e24978b7476b8e61ce4cd302f0aa1",
+      "script_sha256": "8c16fba35ed7c167b323382eb3edf41a4f14ef6447033541cb32791d36fce71b",
+      "script_requirement": "required",
+      "fixtures": [
+        "FND-06",
+        "FND-06-N"
+      ]
+    },
+    {
+      "code": 70781052,
+      "catalog_name": "恶魔召唤",
+      "alias": 0,
+      "type": 17,
+      "level": 6,
+      "atk": 2500,
+      "defense": 1200,
+      "text_sha256": "fe0141d47920f99120fc1421d6c0a152e5721a08490f23c33e14971c3a691718",
+      "script_sha256": null,
+      "script_requirement": "normal/token exemption",
+      "fixtures": [
+        "FND-02",
+        "FND-05",
+        "FND-12",
+        "FND-14"
+      ]
+    },
+    {
+      "code": 73915051,
+      "catalog_name": "替罪羊",
+      "alias": 0,
+      "type": 65538,
+      "level": 0,
+      "atk": 0,
+      "defense": 0,
+      "text_sha256": "46a60bd36ece67bfd9d9d8a7e4fd15b7e75d1d30b8b7d7279cafd131a2404d48",
+      "script_sha256": "9b6bb3b428b4ec672ce4ecb51995874d8f3a663d6881296e517f4529eae76d94",
+      "script_requirement": "required",
+      "fixtures": [
+        "FND-14",
+        "FND-14-N"
+      ]
+    },
+    {
+      "code": 73915052,
+      "catalog_name": "羊衍生物",
+      "alias": 0,
+      "type": 16401,
+      "level": 1,
+      "atk": 0,
+      "defense": 0,
+      "text_sha256": "f09f0773a65db82758cc0927d217127e95dcecc63d589ffc64ec1c3647333659",
+      "script_sha256": null,
+      "script_requirement": "normal/token exemption",
+      "fixtures": [
+        "FND-14",
+        "FND-14-N"
+      ]
+    },
+    {
+      "code": 73915053,
+      "catalog_name": "羊衍生物",
+      "alias": 73915052,
+      "type": 16401,
+      "level": 1,
+      "atk": 0,
+      "defense": 0,
+      "text_sha256": "f09f0773a65db82758cc0927d217127e95dcecc63d589ffc64ec1c3647333659",
+      "script_sha256": null,
+      "script_requirement": "normal/token exemption",
+      "fixtures": [
+        "FND-14",
+        "FND-14-N"
+      ]
+    },
+    {
+      "code": 73915054,
+      "catalog_name": "羊衍生物",
+      "alias": 73915052,
+      "type": 16401,
+      "level": 1,
+      "atk": 0,
+      "defense": 0,
+      "text_sha256": "f09f0773a65db82758cc0927d217127e95dcecc63d589ffc64ec1c3647333659",
+      "script_sha256": null,
+      "script_requirement": "normal/token exemption",
+      "fixtures": [
+        "FND-14",
+        "FND-14-N"
+      ]
+    },
+    {
+      "code": 73915055,
+      "catalog_name": "羊衍生物",
+      "alias": 73915052,
+      "type": 16401,
+      "level": 1,
+      "atk": 0,
+      "defense": 0,
+      "text_sha256": "f09f0773a65db82758cc0927d217127e95dcecc63d589ffc64ec1c3647333659",
+      "script_sha256": null,
+      "script_requirement": "normal/token exemption",
+      "fixtures": [
+        "FND-14",
+        "FND-14-N"
+      ]
+    },
+    {
+      "code": 81439173,
+      "catalog_name": "愚蠢的埋葬",
+      "alias": 0,
+      "type": 2,
+      "level": 0,
+      "atk": 0,
+      "defense": 0,
+      "text_sha256": "1d218259696cab1bb05ae48478a47f42a3408556f929e797032e3f2f568114c8",
+      "script_sha256": "fa700f02baca7dc79d990a1ab355d070a8c3534c4cb07856ab830b8eefca845c",
+      "script_requirement": "required",
+      "fixtures": [
+        "FND-05-N"
+      ]
+    },
+    {
+      "code": 83764718,
+      "catalog_name": "死者苏生",
+      "alias": 0,
+      "type": 2,
+      "level": 0,
+      "atk": 0,
+      "defense": 0,
+      "text_sha256": "5d0fd537ed8f6d3a5f1c20f448d043143cf2b939f5d07ec80854bdf8aba94115",
+      "script_sha256": "e03752a1f934c77cd1b21b4ba0093d348956f6cbf26fa4413ad907beaa1ed943",
+      "script_requirement": "required",
+      "fixtures": [
+        "FND-05",
+        "FND-05-N"
+      ]
+    },
+    {
+      "code": 89631139,
+      "catalog_name": "青眼白龙",
+      "alias": 0,
+      "type": 17,
+      "level": 8,
+      "atk": 3000,
+      "defense": 2500,
+      "text_sha256": "f63bbcaee9000316092515ee1e15c0ac659f9dbe7bfb3ee65974ee02f1515830",
+      "script_sha256": null,
+      "script_requirement": "normal/token exemption",
+      "fixtures": [
+        "FND-01",
+        "FND-02",
+        "FND-03",
+        "FND-04",
+        "FND-05",
+        "FND-06",
+        "FND-07",
+        "FND-08",
+        "FND-09",
+        "FND-10",
+        "FND-11",
+        "FND-12",
+        "FND-13",
+        "FND-14",
+        "FND-06-N",
+        "FND-07-N",
+        "FND-09-N",
+        "FND-11-N",
+        "FND-14-N"
+      ]
+    },
+    {
+      "code": 91152256,
+      "catalog_name": "精灵剑士",
+      "alias": 0,
+      "type": 17,
+      "level": 4,
+      "atk": 1400,
+      "defense": 1200,
+      "text_sha256": "8a4238fd252121650df6974548b4527c80b44d0d0c423e7756a5242745dcb8ff",
+      "script_sha256": null,
+      "script_requirement": "normal/token exemption",
+      "fixtures": [
+        "FND-01",
+        "FND-03",
+        "FND-07",
+        "FND-08",
+        "FND-14-N"
+      ]
+    },
+    {
+      "code": 94192409,
+      "catalog_name": "强制脱出装置",
+      "alias": 0,
+      "type": 4,
+      "level": 0,
+      "atk": 0,
+      "defense": 0,
+      "text_sha256": "d7da7916f717eaf9aa057b9b5d9b75075a51c26a948792394b471dff34656c40",
+      "script_sha256": "3e1609bbe88c5e18773ca602ab5dc51d8c0b16c98fdf2d2f0db8054dc59567af",
+      "script_requirement": "required",
+      "fixtures": [
+        "FND-11",
+        "FND-11-N"
+      ]
+    }
+  ]
+}

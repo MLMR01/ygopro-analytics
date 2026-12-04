@@ -114,3 +114,50 @@ The historical suite reproduced trace SHA-256 `7562eebd364c46015a56e51904a4cd4ef
 The Phase 1.1 harness completed 100 historical replay pairs, 1,000 seeded wins, 10,000 create/destroy cycles and 100,000 generated valid decoder batches. The original historical measurements are preserved alongside the new results. [Corrective report](phase_1_corrective_actions.md)
 
 The final instrumented build ran the original protocol and fixture regressions and the external-controller suite with AddressSanitizer, UndefinedBehaviorSanitizer and leak detection enabled. All exited successfully. The three seat transcript digests matched their release counterparts. No sanitizer diagnostic was observed in the captured output or legacy negative-case logs. This run covered the exercised profiles on Linux x86-64, not every engine path. [Instrumented worker result](../qualification/results-1.2/sanitized-worker.json)
+
+## Package 1.3A — Foundational Mechanics
+
+Authorization covers A only. Work began from main `5cd6f27d144342c1b5c008a283977a4b291ac54d` in the new `phase-1.3a/foundational-mechanics` worktree. `make inputs` fetched new pinned inputs there. Core/scripts remained clean and `upstream.lock` is unchanged. Linux x86-64, glibc 2.41, Debian GCC 14.2.0 and Python 3.12.14 (test orchestration only) are recorded in the [environment manifest](../qualification/results-1.3a/environment.json), together with dependency, executable and source-file hashes.
+
+Executed from the repository root:
+
+```sh
+make inputs
+make -j2 check
+make -j2 BUILD=build/clean INPUTS=build/inputs check
+bash qualification/sanitize.sh
+python3 qualification/foundational/evidence.py
+```
+
+`build/clean` and `build/sanitize` did not exist before their first builds. Both rebuilt core, Lua, SQLite and host. Subsequent final checks reran after the last native/test changes; logs distinguish initial compilation from final execution. The sanitizer script sets `ASAN_OPTIONS=detect_leaks=1` and `UBSAN_OPTIONS=print_stacktrace=1:halt_on_error=1`, instruments native dependencies and host, and now includes A through `make check`. No ASan, UBSan or leak diagnostic was observed in these completed checks.
+
+The historical stress runner was also executed without changing its source or retaining writes over historical evidence:
+
+```sh
+cp -a qualification/results build/prior-results
+bash qualification/run.sh
+cp -a qualification/results qualification/results-1.3a/legacy
+cp -a build/prior-results/. qualification/results/
+```
+
+Only newly generated historical rerun files were retained in the new evidence folder; copied older regression/sanitizer logs were removed from that copy to prevent misattribution. The original `qualification/results` files remain unchanged.
+
+| Executed check | Actual result |
+| --- | --- |
+| Historical Phase 1 regression | PASS; original trace `7562eebd364c46015a56e51904a4cd4ef0ce37a1f63fb655b30277f076e8e38b`, response and compatibility digests unchanged |
+| Phase 1.2 external workers | PASS; three history/replay digests unchanged, prefix branch, private target/reveal, invalid frames, retry, unsupported real effect and concurrent workers retained |
+| A positive/negative corpus | PASS; 25 histories, each with a separate-process replay (50 workers per suite), all with terminal winner 0/reason 1 plus mechanic-specific checkpoints |
+| A interface and decoder | `native-worker/1.1`; 15 bounded layout tests, 122 truncated prefixes, invalid flags/seats and concatenation checks pass; 37 raw IDs observed in real A fixtures |
+| Fresh-output and sanitizer equivalence | Entire 25-case normalized results equal release output, SHA-256 `da45d155043e6e724db2d4b074f8f0f3b4cb79d3af8ab05b16c722cce52f0d32` |
+| Catalog/scripts | 22 exact catalog IDs, including four generated tokens; 13 required card scripts and three helper hashes recorded; nine normal/token exemptions |
+| Historical Phase 1.1 rerun | 100 replay pairs; 1,000 seeded historical wins; 10,000 in-process lifecycle cycles; 100,000 generated valid decoder inputs. Original workload scope preserved. |
+
+[Release log](../qualification/results-1.3a/release-check.log) · [Clean build](../qualification/results-1.3a/clean-build.log) · [Final clean checks](../qualification/results-1.3a/clean-final-check.log) · [Instrumented build](../qualification/results-1.3a/sanitizer-build.log) · [Final sanitizer checks](../qualification/results-1.3a/sanitizer-final-check.log) · [Machine-readable results](../qualification/results-1.3a/release.json) · [Historical rerun](../qualification/results-1.3a/legacy/summary.json)
+
+### Observed development failures and corrections
+
+The first battle failed closed because card-selection cancellation value 2 was not recognized. The initial token assertion incorrectly expected aliases to collapse. A blanket privacy assertion incorrectly prohibited the choosing seat from seeing a valid Foolish Burial Deck candidate. The first target-disappearance controller fired its trap too early; its timing is now selected using its own public field view. The initial revival movement oracle expected EFFECT rather than the pinned core's SPSUMMON reason. Each failure was investigated, corrected in project-owned code/tests and followed by the full passing corpus. [Failure register](../qualification/results-1.3a/development-failures.json)
+
+Pot of Greed with only one card remaining was observed to be unavailable for activation. This corrects the proposed matrix near-miss oracle and is not a deck-out claim. Tests use custom small decks and zero turn draws, not tournament legality. Historical stress numbers do not qualify randomized A gameplay, external-worker lifecycle stress or the future H system gate. Hosted CI is tracked on the dedicated pull request; local evidence does not substitute for an observed hosted run.
+
+See the [A qualification report](phase_1_3a_qualification.md), [interface extension](native_interface_v1_1.md), [traceability matrix](phase_1_3_traceability_matrix.md) and [status register](phase_1_3_status.md). Independent review and separate authorization are required before merge and progression respectively.

@@ -1,6 +1,6 @@
 # Phase 1.3 requirements traceability matrix
 
-All rows describe proposed qualification scenarios. Test references are reserved IDs for future automated tests. Evidence is pending for every new scenario. The master plan lists the narrower historical evidence separately.
+Package A now links executed runtime evidence; independent review remains pending. Other packages remain proposed, with reserved test IDs and pending evidence. PASS below is bounded to the linked fixture/oracle, not general card or mechanic certification. The master plan retains the narrower historical baseline.
 
 Allowed qualification statuses are **NOT STARTED**, **IN PROGRESS**, **PASS**, **FAIL**, **BLOCKED**, **PARTIALLY QUALIFIED** and **NOT APPLICABLE**. Assign PASS only with linked runtime evidence and reviewed oracles. Record partial coverage, blocker evidence or applicability rationale alongside the status.
 
@@ -8,20 +8,20 @@ Allowed qualification statuses are **NOT STARTED**, **IN PROGRESS**, **PASS**, *
 
 | Requirement | Mechanic or capability | Proposed fixture | Expected outcome | Native protocol dependency | Test reference | Evidence | Status | Residual risk / negative oracle |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| FND-01 | Normal Summoning | Gargoyle | Normal Summon occupies the chosen legal slot | Idle, place, summon | `T-FND-01` | Pending | NOT STARTED | Second ordinary Normal Summon unavailable |
-| FND-02 | Single-monster Tribute Summoning | Summoned Skull | One eligible Tribute leaves field before summon | Card selection, movement, summon | `T-FND-02` | Pending | NOT STARTED | No eligible Tribute |
-| FND-03 | Two-monster Tribute Summoning | Blue-Eyes White Dragon | Two distinct eligible Tributes leave field | Card selection, movement, summon | `T-FND-03` | Pending | NOT STARTED | Duplicate or insufficient selections |
-| FND-04 | Flip Summoning | Man-Eater Bug | Eligible set monster flips and queues its trigger | Idle, flip, chain | `T-FND-04` | Pending | NOT STARTED | Newly set monster cannot freely Flip Summon |
-| FND-05 | Special Summoning from Graveyard | Monster Reborn | Eligible graveyard target moves to chosen zone | Target, movement, special summon | `T-FND-05` | Pending | NOT STARTED | Prohibited revival target |
-| FND-06 | Special Summoning from hand | Cyber Dragon | Hand summon observes field conditions | Idle, placement, special summon | `T-FND-06` | Pending | NOT STARTED | Own field occupied |
-| FND-07 | Deck searching | Reinforcement of the Army | Eligible Warrior enters hand and deck handling follows effect | Private selection, movement, shuffle | `T-FND-07` | Pending | NOT STARTED | No eligible search candidate |
-| FND-08 | Drawing cards | Pot of Greed | Exactly two draws reach authorized hand | Draw, hand counts | `T-FND-08` | Pending | NOT STARTED | Insufficient deck follows terminal semantics |
-| FND-09 | Destruction | Raigeki | Eligible opposing monsters are destroyed | Movement, reason, public zone | `T-FND-09` | Pending | NOT STARTED | Protected monster survives |
-| FND-10 | Banishment | Soul Release | Selected graveyard cards are banished | Selection, movement, banished zone | `T-FND-10` | Pending | NOT STARTED | Out-of-range or ineligible target |
-| FND-11 | Returning to hand | Compulsory Evacuation Device | Target returns to owner's hand where applicable | Target, movement, private hand | `T-FND-11` | Pending | NOT STARTED | Target leaves before resolution |
-| FND-12 | Battle and damage calculation | Gargoyle vs Summoned Skull | Attack, destruction and LP reconcile | Battle command, attack, damage, movement | `T-FND-12` | Pending | NOT STARTED | Illegal attack target |
-| FND-13 | Battle position changes | Gargoyle | Legal position change reflected in field | Idle, position, position change | `T-FND-13` | Pending | NOT STARTED | Prohibited second change |
-| FND-14 | Token generation | Scapegoat | Four token records and legal slots appear | Special summon, placement, token catalog | `T-FND-14` | Pending | NOT STARTED | Insufficient legal zones |
+| FND-01 | Normal Summoning | Gargoyle | Normal Summon occupies the chosen legal slot | Idle, place, summon | `T-FND-01` | [A report](phase_1_3a_qualification.md#requirement-results), [raw results](../qualification/results-1.3a/release.json) | PASS | Second ordinary Normal Summon unavailable |
+| FND-02 | Single-monster Tribute Summoning | Summoned Skull | One eligible Tribute leaves field before summon | Card selection, movement, summon | `T-FND-02` | [A report](phase_1_3a_qualification.md#requirement-results), [raw results](../qualification/results-1.3a/release.json) | PASS | No eligible Tribute |
+| FND-03 | Two-monster Tribute Summoning | Blue-Eyes White Dragon | Two distinct eligible Tributes leave field | Card selection, movement, summon | `T-FND-03` | [A report](phase_1_3a_qualification.md#requirement-results), [raw results](../qualification/results-1.3a/release.json) | PASS | Duplicate or insufficient selections |
+| FND-04 | Flip Summoning | Man-Eater Bug | Eligible set monster flips and queues its trigger | Idle, flip, chain | `T-FND-04` | [A report](phase_1_3a_qualification.md#requirement-results), [raw results](../qualification/results-1.3a/release.json) | PASS | Newly set monster cannot freely Flip Summon |
+| FND-05 | Special Summoning from Graveyard | Monster Reborn | Eligible graveyard target moves to chosen zone | Target, movement, special summon | `T-FND-05` | [A report](phase_1_3a_qualification.md#requirement-results), [raw results](../qualification/results-1.3a/release.json) | PASS | Prohibited revival target |
+| FND-06 | Special Summoning from hand | Cyber Dragon | Hand summon observes field conditions | Idle, placement, special summon | `T-FND-06` | [A report](phase_1_3a_qualification.md#requirement-results), [raw results](../qualification/results-1.3a/release.json) | PASS | Own field occupied |
+| FND-07 | Deck searching | Reinforcement of the Army | Eligible Warrior enters hand and deck handling follows effect | Private selection, movement, shuffle | `T-FND-07` | [A report](phase_1_3a_qualification.md#requirement-results), [raw results](../qualification/results-1.3a/release.json) | PASS | No eligible search candidate |
+| FND-08 | Drawing cards | Pot of Greed | Exactly two draws reach authorized hand | Draw, hand counts | `T-FND-08` | [A report](phase_1_3a_qualification.md#requirement-results), [raw results](../qualification/results-1.3a/release.json) | PASS | Insufficient deck prevents activation (corrected against pinned oracle) |
+| FND-09 | Destruction | Raigeki | Eligible opposing monsters are destroyed | Movement, reason, public zone | `T-FND-09` | [A report](phase_1_3a_qualification.md#requirement-results), [raw results](../qualification/results-1.3a/release.json) | PASS | Protected monster survives |
+| FND-10 | Banishment | Soul Release | Selected graveyard cards are banished | Selection, movement, banished zone | `T-FND-10` | [A report](phase_1_3a_qualification.md#requirement-results), [raw results](../qualification/results-1.3a/release.json) | PASS | Out-of-range or ineligible target |
+| FND-11 | Returning to hand | Compulsory Evacuation Device | Target returns to owner's hand where applicable | Target, movement, private hand | `T-FND-11` | [A report](phase_1_3a_qualification.md#requirement-results), [raw results](../qualification/results-1.3a/release.json) | PASS | Target leaves before resolution |
+| FND-12 | Battle and damage calculation | Gargoyle vs Summoned Skull | Attack, destruction and LP reconcile | Battle command, attack, damage, movement | `T-FND-12` | [A report](phase_1_3a_qualification.md#requirement-results), [raw results](../qualification/results-1.3a/release.json) | PASS | Illegal attack target |
+| FND-13 | Battle position changes | Gargoyle | Legal position change reflected in field | Idle, position, position change | `T-FND-13` | [A report](phase_1_3a_qualification.md#requirement-results), [raw results](../qualification/results-1.3a/release.json) | PASS | Prohibited second change |
+| FND-14 | Token generation | Scapegoat | Four token records and legal slots appear | Special summon, placement, token catalog | `T-FND-14` | [A report](phase_1_3a_qualification.md#requirement-results), [raw results](../qualification/results-1.3a/release.json) | PASS | Insufficient legal zones |
 
 ## Package 1.3B
 

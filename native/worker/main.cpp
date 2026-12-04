@@ -48,7 +48,7 @@ Observation project(intptr_t duel, unsigned viewer, const std::array<unsigned, 2
     for (uint8_t seat = 0; seat < 2; ++seat) {
         obs.deckCounts[seat] = query_field_count(duel, seat, LOCATION_DECK);
         obs.handCounts[seat] = query_field_count(duel, seat, LOCATION_HAND);
-        for (unsigned zone : {LOCATION_HAND, LOCATION_MZONE, LOCATION_SZONE, LOCATION_GRAVE}) {
+        for (unsigned zone : {LOCATION_HAND, LOCATION_MZONE, LOCATION_SZONE, LOCATION_GRAVE, LOCATION_REMOVED}) {
             if (zone == LOCATION_HAND && seat != viewer)
                 continue;
             unsigned count = query_field_count(duel, seat, zone);
@@ -78,6 +78,11 @@ Observation project(intptr_t duel, unsigned viewer, const std::array<unsigned, 2
 
 void prompt(std::ostream& out, unsigned token, const Event& e, const Observation& obs) {
     writeObservation(out, e.player, obs);
+    if (e.kind == MSG_SELECT_TRIBUTE || e.kind == MSG_SELECT_BATTLECMD)
+        for (unsigned group = 0; group < 6; ++group)
+            for (unsigned i = 0; i < e.choices[group].size(); ++i)
+                out << "constraint " << token << ' ' << group << ' ' << i << ' '
+                    << unsigned(e.choices[group][i].parameter) << '\n';
     out << "prompt " << token << ' ' << unsigned(e.player) << ' ' << unsigned(e.kind)
         << ' ' << unsigned(e.minimum) << ' ' << unsigned(e.maximum) << ' ' << e.cancelable
         << ' ' << (e.kind == MSG_SELECT_POSITION ? 0 : e.value);
@@ -91,6 +96,10 @@ void prompt(std::ostream& out, unsigned token, const Event& e, const Observation
                 if (location == (candidate.location & 0xffffff) && card.code == candidate.code)
                     identity = card.code;
             }
+            // A deck-search selection authorizes these candidates for the choosing seat only.
+            if (e.kind == MSG_SELECT_CARD && (candidate.location & 0xff) == e.player &&
+                ((candidate.location >> 8) & 0xff) == LOCATION_DECK)
+                identity = candidate.code;
             out << " [" << group << ',' << index++ << ',' << identity << ',' << candidate.forced << ']';
         }
     }
@@ -111,7 +120,7 @@ Response parse(std::istream& in, unsigned token, const Event& e, std::ostream* h
         auto parsed = std::from_chars(payload.data(), end, response.integer);
         require(parsed.ec == std::errc{} && parsed.ptr == end, "FORMAT");
         require(e.kind != MSG_SELECT_PLACE &&
-                (e.kind != MSG_SELECT_CARD || (e.cancelable && response.integer == -1)), "TYPE");
+                ((e.kind != MSG_SELECT_CARD && e.kind != MSG_SELECT_TRIBUTE) || (e.cancelable && response.integer == -1)), "TYPE");
     } else {
         require(type == "bytes" && !payload.empty() && payload.size() % 2 == 0 &&
                 payload.size() <= 2 * SIZE_RETURN_VALUE, "FORMAT");
@@ -123,7 +132,7 @@ Response parse(std::istream& in, unsigned token, const Event& e, std::ostream* h
             response.bytes.push_back(value);
         }
         const auto& b = response.bytes;
-        if (e.kind == MSG_SELECT_CARD) {
+        if (e.kind == MSG_SELECT_CARD || e.kind == MSG_SELECT_TRIBUTE) {
             require(b.size() == size_t(b[0]) + 1, "SHAPE");
         } else {
             require(e.kind == MSG_SELECT_PLACE && b.size() == 3u * std::max(1u,unsigned(e.minimum)), "SHAPE");
@@ -216,6 +225,10 @@ void execute(Config& c, Inputs& inputs, std::array<std::istream*,2> in,
 int main(int argc, char** argv) {
     // stdin/stdout belong to seat zero. The supervisor passes separate pipes for seat one.
     try {
+        if (argc == 2 && std::string(argv[1]) == "--interface-version") {
+            std::cout << "native-worker/1.1\n";
+            return 0;
+        }
         require(argc == 6 || argc == 7, "CONFIG");
         std::ifstream profile(argv[3]), seat1in(argv[4]);
         std::ofstream seat1out(argv[5]);

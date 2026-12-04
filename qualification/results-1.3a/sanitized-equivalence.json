@@ -1,0 +1,9 @@
+{
+  "result": "PASS",
+  "fixture_count": 25,
+  "release_sha256": "da45d155043e6e724db2d4b074f8f0f3b4cb79d3af8ab05b16c722cce52f0d32",
+  "sanitized_sha256": "da45d155043e6e724db2d4b074f8f0f3b4cb79d3af8ab05b16c722cce52f0d32",
+  "worker_sha256": "8553cd62fc4c5aed0731f82c8ca6aac10565ebc7f1c81c3439d5c6490072b598",
+  "core_sha256": "174b613d012ba8ba00b75e1a029902ddafa27ed08ea215e61b95c9fc26e3a194",
+  "scope": "Entire normalized result equality including histories, per-seat projections and raw engine batch digests"
+}
