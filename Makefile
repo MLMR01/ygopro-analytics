@@ -33,7 +33,14 @@ $(BUILD)/duel-fixture: $(NATIVE_SOURCES) $(wildcard native/*.h) $(BUILD)/libocgc
 check: all $(BUILD)/protocol-test
 	"$(BUILD)/protocol-test"
 	bash tests/fixture.sh "$(BUILD)/duel-fixture" "$(INPUTS)" "$(BUILD)"
+	python3 tests/worker.py "$(BUILD)/duel-worker" "$(INPUTS)"
 
 $(BUILD)/protocol-test: tests/protocol.cpp native/protocol.cpp native/protocol.h $(CORE)/common.h Makefile | $(BUILD)
 	$(CXX) -std=c++17 -O2 -Wall -Wextra -Wpedantic -Werror -I native -isystem "$(CORE)" \
 		tests/protocol.cpp native/protocol.cpp -o "$@"
+
+$(BUILD)/duel-worker: native/worker/main.cpp native/host.h native/protocol.cpp native/protocol.h $(BUILD)/libocgcore.so $(BUILD)/sqlite.o
+	$(CXX) -std=c++17 -O2 -Wall -Wextra -Werror -Inative -isystem "$(CORE)" -isystem "$(SQLITE)" \
+		native/worker/main.cpp native/protocol.cpp "$(BUILD)/sqlite.o" -L "$(BUILD)" -locgcore -Wl,-rpath,'$$ORIGIN' -pthread -lm -o "$@"
+
+all: $(BUILD)/duel-worker

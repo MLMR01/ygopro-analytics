@@ -21,6 +21,10 @@ The test writes a private trace, response history, and compatibility listing und
 
 The proposed platform runs offline without the YGOPro desktop client. A native host supplies decks, card data, Lua scripts, and player responses. OCGCore applies rules and emits events. A future Python interface will consume normalized traces. Each run will identify its engine, card and script snapshots, rules, ordered deck inputs, and response history.
 
+## External native controllers
+
+The v1 worker accepts decisions over separate Linux pipes for the two seats. The supervisor can record and replay a private session archive. The original fixture remains available for historical regression tests. [Worker contract](docs/native_interface_v1.md) · [Phase 1.2 verification](docs/phase_1_corrective_actions.md)
+
 ## Documentation
 
 | Document | Purpose |

@@ -75,6 +75,19 @@ std::vector<Event> decode(const Bytes& bytes) {
         case MSG_NEW_PHASE:
             event.value = reader.u16();
             break;
+        case MSG_CONFIRM_CARDS: {
+            event.player = reader.seat();
+            reader.skip(1);
+            const auto count = reader.u8();
+            for (unsigned i = 0; i < count; ++i) {
+                const auto code = reader.u32();
+                const uint32_t seat = reader.seat();
+                const uint32_t zone = reader.u8();
+                const uint32_t slot = reader.u8();
+                event.choices[0].push_back({code, seat | (zone << 8) | (slot << 16)});
+            }
+            break;
+        }
         case MSG_DRAW:
         case MSG_SHUFFLE_HAND:
             event.player = reader.seat();
@@ -122,13 +135,18 @@ std::vector<Event> decode(const Bytes& bytes) {
                         reader.skip(4);
                 }
             }
-            for (int flag = 0; flag < 3; ++flag)
-                if (reader.u8() > 1)
+            for (int flag = 0; flag < 3; ++flag) {
+                const auto enabled = reader.u8();
+                event.value |= uint32_t(enabled) << flag;
+                if (enabled > 1)
                     throw std::runtime_error("invalid idle command flag");
+            }
             break;
         case MSG_SELECT_CARD: {
             event.player = reader.seat();
-            if (reader.u8() > 1)
+            const auto cancel = reader.u8();
+            event.cancelable = cancel != 0;
+            if (cancel > 1)
                 throw std::runtime_error("invalid cancellation flag");
             event.minimum = reader.u8();
             event.maximum = reader.u8();
@@ -155,8 +173,10 @@ std::vector<Event> decode(const Bytes& bytes) {
             reader.skip(9); // special count and two timing masks
             for (unsigned i = 0; i < count; ++i) {
                 reader.skip(1); // description mode
-                event.minimum |= reader.u8(); // any forced choice
+                const bool forced = reader.u8() != 0;
+                event.minimum |= forced;
                 event.choices[0].push_back({reader.u32(), reader.u32()});
+                event.choices[0].back().forced = forced;
                 reader.skip(4); // description
             }
             break;

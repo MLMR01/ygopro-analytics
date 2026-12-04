@@ -97,3 +97,18 @@ Recorded SHA-256 values:
 ## Phase 1.1 independent qualification
 
 The independent audit reproduced the merged fixture and exercised repeated replay, randomized opening orders, lifecycle stress, sanitizer instrumentation and protocol conformance. Its release decision and qualifications apply to the proposed external interface. [Qualification report and traceability matrix](phase_1_qualification.md)
+
+## Phase 1.2 external worker
+
+The corrective branch built against the existing upstream lock in a fresh checkout on Linux x86-64 with Debian GCC 14.2. The release verification commands were:
+
+```bash
+make inputs
+make -j2 check
+bash qualification/run.sh
+bash qualification/sanitize.sh
+```
+
+The historical suite reproduced trace SHA-256 `7562eebd364c46015a56e51904a4cd4ef0ce37a1f63fb655b30277f076e8e38b`. The external-worker tests exercised three successful histories, three deterministic replays, a one-response prefix fork, private archive replay, a rejected engine response, malformed responses and a real card-confirmation effect. During development the first reveal experiment failed with PROTOCOL: the pinned engine schedules a separate wait after confirmation. The corrected loop tracks confirmation through that wait without requesting a strategic decision. A compilation error during this correction was fixed before rerunning the tests.
+
+The Phase 1.1 harness completed 100 historical replay pairs, 1,000 seeded wins, 10,000 create/destroy cycles and 100,000 generated valid decoder batches. The original historical measurements are preserved alongside the new results. [Corrective report](phase_1_corrective_actions.md)
