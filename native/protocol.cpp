@@ -41,6 +41,8 @@ void Reader::finish() const {
 
 bool is_prompt(uint8_t kind) {
     switch (kind) {
+    case MSG_SELECT_BATTLECMD:
+    case MSG_SELECT_TRIBUTE:
     case MSG_SELECT_IDLECMD:
     case MSG_SELECT_CARD:
     case MSG_SELECT_PLACE:
@@ -97,11 +99,26 @@ std::vector<Event> decode(const Bytes& bytes) {
             event.player = reader.seat();
             event.value = reader.u32();
             break;
+        case MSG_SHUFFLE_DECK:
+            event.player = reader.seat();
+            break;
+        case MSG_CARD_HINT:
+        case MSG_POS_CHANGE:
+            reader.skip(9);
+            break;
+        case MSG_ATTACK:
+            reader.skip(8);
+            break;
+        case MSG_BATTLE:
+            reader.skip(26);
+            break;
         case MSG_MOVE:
             reader.skip(16);
             break;
         case MSG_SET:
         case MSG_SUMMONING:
+        case MSG_SPSUMMONING:
+        case MSG_FLIPSUMMONING:
         case MSG_EQUIP:
             reader.skip(8);
             break;
@@ -115,11 +132,37 @@ std::vector<Event> decode(const Bytes& bytes) {
             event.value = reader.u8();
             break;
         case MSG_SUMMONED:
+        case MSG_SPSUMMONED:
+        case MSG_FLIPSUMMONED:
+        case MSG_DAMAGE_STEP_START:
+        case MSG_DAMAGE_STEP_END:
         case MSG_CHAIN_END:
         case MSG_RETRY:
             break;
         case MSG_BECOME_TARGET:
             reader.skip(size_t(reader.u8()) * 4);
+            break;
+        case MSG_SELECT_BATTLECMD:
+            event.player = reader.seat();
+            for (unsigned group = 0; group < 2; ++group) {
+                const auto count = reader.u8();
+                for (unsigned i = 0; i < count; ++i) {
+                    const auto code = reader.u32();
+                    const uint32_t seat = reader.seat(), zone = reader.u8(), slot = reader.u8();
+                    event.choices[group].push_back({code, seat | (zone << 8) | (slot << 16)});
+                    if (group == 0) reader.skip(4);
+                    else {
+                        auto direct = reader.u8();
+                        if (direct > 1) throw std::runtime_error("invalid direct attack flag");
+                        event.choices[group].back().parameter = direct;
+                    }
+                }
+            }
+            for (unsigned i = 0; i < 2; ++i) {
+                auto flag = reader.u8();
+                if (flag > 1) throw std::runtime_error("invalid battle flag");
+                event.value |= uint32_t(flag) << i;
+            }
             break;
         case MSG_SELECT_IDLECMD:
             event.player = reader.seat();
@@ -142,19 +185,26 @@ std::vector<Event> decode(const Bytes& bytes) {
                     throw std::runtime_error("invalid idle command flag");
             }
             break;
+        case MSG_SELECT_TRIBUTE:
         case MSG_SELECT_CARD: {
             event.player = reader.seat();
             const auto cancel = reader.u8();
             event.cancelable = cancel != 0;
-            if (cancel > 1)
+            if (cancel > (event.kind == MSG_SELECT_CARD ? 2 : 1))
                 throw std::runtime_error("invalid cancellation flag");
             event.minimum = reader.u8();
             event.maximum = reader.u8();
             const auto count = reader.u8();
-            if (event.minimum > event.maximum || event.maximum > count)
+            if (event.minimum > event.maximum || (event.kind == MSG_SELECT_CARD && event.maximum > count))
                 throw std::runtime_error("invalid card selection range");
-            for (unsigned i = 0; i < count; ++i)
-                event.choices[0].push_back({reader.u32(), reader.u32()});
+            for (unsigned i = 0; i < count; ++i) {
+                const auto code = reader.u32();
+                const auto location = reader.u32();
+                if ((location & 0xff) > 1) throw std::runtime_error("invalid candidate seat");
+                event.choices[0].push_back({code, location});
+                if (event.kind == MSG_SELECT_TRIBUTE)
+                    event.choices[0].back().parameter = location >> 24;
+            }
             break;
         }
         case MSG_SELECT_PLACE:

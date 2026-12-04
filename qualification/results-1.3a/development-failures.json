@@ -1,0 +1,35 @@
+{
+  "classification": "Observed development failures, corrected and followed by complete reruns; no failed final mandatory test",
+  "failures": [
+    {
+      "command": "python3 qualification/foundational/run.py build/duel-worker build/inputs",
+      "stage": "initial positive corpus",
+      "failure": "FND-12 worker-error PROTOCOL on SELECT_CARD cancellation marker 2",
+      "resolution": "Checked pinned processor.cpp attack target and playerop.cpp validator; accept marker 2 for card selection only; added malformed/cancellation regression"
+    },
+    {
+      "command": "python3 qualification/foundational/run.py build/duel-worker build/inputs",
+      "stage": "token oracle",
+      "failure": "FND-14 assertion expected four canonical token IDs",
+      "resolution": "Catalog aliases do not collapse queried token codes. Assert four legal token variant IDs, not four copies of canonical code"
+    },
+    {
+      "command": "python3 qualification/foundational/run.py build/duel-worker build/inputs",
+      "stage": "negative corpus privacy oracle",
+      "failure": "FND-05-N blanket hidden-Dark-Magician check rejected authorized Foolish Burial own-Deck candidate",
+      "resolution": "Permit identity only in the acting seat selection prompt; keep opponent and unrelated surface checks"
+    },
+    {
+      "command": "python3 qualification/foundational/run.py build/duel-worker build/inputs",
+      "stage": "target-disappearance test policy",
+      "failure": "FND-11-N opponent used its trap before the original activation, leaving no target",
+      "resolution": "Controller now requires the original trap face-up in its own authorized view before responding with the counter trap"
+    },
+    {
+      "command": "python3 qualification/foundational/run.py build/duel-worker build/inputs",
+      "stage": "movement-reason oracle",
+      "failure": "FND-05 expected generic EFFECT bit on revival move",
+      "resolution": "Pinned core reports REASON_SPSUMMON (0x800); assertion preserves and verifies this actual reason instead of synthesizing effect bits"
+    }
+  ]
+}

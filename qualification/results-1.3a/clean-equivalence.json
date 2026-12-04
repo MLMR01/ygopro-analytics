@@ -1,0 +1,6 @@
+{
+  "result": "PASS",
+  "release_sha256": "da45d155043e6e724db2d4b074f8f0f3b4cb79d3af8ab05b16c722cce52f0d32",
+  "clean_sha256": "da45d155043e6e724db2d4b074f8f0f3b4cb79d3af8ab05b16c722cce52f0d32",
+  "fixtures": 25
+}

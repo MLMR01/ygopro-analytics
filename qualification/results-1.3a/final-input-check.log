@@ -1,0 +1,4 @@
+./tools/fetch-inputs.sh "build/inputs"
+build/inputs/lua-5.4.8.tar.gz: OK
+build/inputs/sqlite-amalgamation-3500400.zip: OK
+build/inputs/cards.cdb: OK

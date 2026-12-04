@@ -45,3 +45,9 @@ The desktop checkout serves as an audit reference outside the headless build. Di
 ## Native worker v1
 
 The project now builds two clients of the pinned engine. The original fixture retains its scripted policy and historical trace contract. The external worker uses shared lifecycle, callback, catalog and response-buffer code, the checked protocol decoder, a seat projection and a pipe-based decision loop. The supervisor owns replay manifests and optional privileged journals. Ordered configuration and external controllers provide extension points for future policies and prefix branching. [Native interface v1](native_interface_v1.md)
+
+## Package 1.3A integration
+
+The [worker 1.1 extension](native_interface_v1_1.md) keeps the same one-duel subprocess, callbacks and pinned inputs. The decoder adds bounded foundational records and separate Tribute/battle candidate constraints. The projection adds banished-zone scalar queries and seat-authorized Deck selection identities. Generated Sheep Token catalog dependencies are loaded alongside Scapegoat, without putting tokens into the ordered decks or modifying its Lua script. The loader only permits these specifically checked token aliases; general alternate-art handling remains unqualified.
+
+All strategies remain outside the native worker. `qualification/foundational/run.py` is test-only subprocess orchestration, not a Python application API. It constructs ordered custom decks, plays their setup turns through actual prompts, verifies checkpoints, and replays responses in separate workers. `wire.py` independently frames the privileged captures for movement-reason and battle arithmetic assertions. Neither is linked into the native host. Historical tests remain intact and `make check` also runs the foundational suite.

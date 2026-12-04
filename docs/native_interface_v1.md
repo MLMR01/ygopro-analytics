@@ -32,3 +32,7 @@ Recording uses the live pipe interface and a new owner-private archive. It store
 ## Scope
 
 The supported decision kinds are 11, 15, 16, 18 and 19. The tested corpus exercises all except position selection. Recognized notification layouts are enumerated in [the decoder](../native/protocol.cpp); card confirmation adds kind 31 to the Phase 1 inventory. The worker rejects other layouts before releasing batch projections. Recovery, battle commands, hand traps, complex targeting, public-hand effects and general reveal/reshuffle tracking need separate qualification. Each externally controlled seat may choose any supported response without invoking a built-in strategy.
+
+## Foundational extension
+
+Package 1.3A adds the versioned [native worker 1.1 contract](native_interface_v1_1.md). The historical v1 results above retain their original scope; consult the extension for newly qualified battle, Tribute, position, search and banishment behavior.

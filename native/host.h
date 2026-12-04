@@ -96,7 +96,12 @@ Inputs loadInputs(const fs::path& database, const fs::path& scripts, std::ostrea
     Inputs inputs;
     for (const auto* helper : {"constant.lua", "utility.lua", "procedure.lua"})
         loadScript(inputs, scripts, helper);
-    for (const auto& deck : decks) {
+    auto pool = decks;
+    // Generated-card dependencies of the pinned Scapegoat script, not duel deck entries.
+    for (const auto& deck : decks)
+        if (std::find(deck.begin(), deck.end(), 73915051u) != deck.end())
+            for (uint32_t token = 73915052; token <= 73915055; ++token) pool[0].push_back(token);
+    for (const auto& deck : pool) {
         for (const auto code : deck) {
             if (inputs.cards.count(code))
                 continue;
@@ -106,7 +111,8 @@ Inputs loadInputs(const fs::path& database, const fs::path& scripts, std::ostrea
             card_data data{};
             data.code = code;
             data.alias = sqlite3_column_int(query.get(), 0);
-            require(data.alias == 0, "fixture expects original card codes");
+            require(data.alias == 0 || (code >= 73915053 && code <= 73915055 && data.alias == 73915052),
+                    "fixture expects original card codes or qualified Sheep Token aliases");
             data.set_setcode(static_cast<uint64_t>(sqlite3_column_int64(query.get(), 1)));
             data.type = sqlite3_column_int(query.get(), 2);
             const auto level = static_cast<uint32_t>(sqlite3_column_int64(query.get(), 3));

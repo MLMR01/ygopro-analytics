@@ -24,3 +24,16 @@
 ## Corrective worker scope
 
 The v1 worker replaces the variable-length field query with fixed scalar queries and isolates decision transport by seat. The legacy fixture remains a privileged regression program. Supervisor deployment, additional protocol semantics, durable error/version compatibility and reveal tracking outside the tested effects are open. [Corrective action register](phase_1_corrective_actions.md)
+
+## Package 1.3A risk update
+
+| ID / severity | Evidence and disposition | Remaining boundary / closure owner |
+| --- | --- | --- |
+| A-01 / medium | Battle cancellation value 2 was rejected by the earlier decoder. Corrected against pinned `processor.cpp` and tested with real attack-target selection, invalid selection, retry and replay. | Other prompt families remain fail-closed; each future authorized package owns its additions. |
+| A-02 / medium | Sheep Tokens require four catalog records, including three aliases. Explicit generated dependencies and narrowly allowed aliases now pass real generation. | No generic alias, generated-card or Link support claim; future package owner must provide its own compatibility evidence. |
+| A-03 / medium | Searching needs authorized Deck candidate identities. ROTA/Foolish Burial seat-scoped projection, opponent concealment and explicit ROTA confirmation are tested. | Arbitrary effects, face-down banishment, public-hand effects and prior-knowledge tracking remain unqualified; future visibility review required. |
+| A-04 / medium | Newly recognized movement/battle/hint frames are bounded but mostly remain private. Semantic checks are fixture-level diagnostic assertions. | No complete player-facing event feed or text descriptions; Phase 2 must consume the documented supported contract rather than invent fields. |
+| A-05 / medium | Custom small decks, 8000/800 LP and zero turn draws isolate foundational mechanics. Setup is played legally through real prompts. | These are not tournament-legal decks or comprehensive rule certification. Broader seeded A–G qualification belongs to separately authorized H. |
+| A-06 / medium | Fixed 20-byte scalar queries, process-global callbacks and trusted supervisor boundary are unchanged. | No universal ABI capacity guarantee, hostile-local-user sandbox, cross-platform determinism or crash-recovery guarantee. Existing Q3/Q4 limitations persist. |
+
+Independent review must validate the package's oracle choices, evidence, versioning and visibility scope before merge. Passing A does not authorize B or Phase 2. [Package report](phase_1_3a_qualification.md)

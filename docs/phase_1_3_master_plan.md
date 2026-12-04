@@ -1,6 +1,6 @@
 # Phase 1.3 qualification master plan
 
-Expand and independently qualify the native interface before Phase 2 defines the Python input/output contract and implements the library. This revision establishes requirements and planning gates. All execution packages await explicit authorization. [Common standard](qualification_standard.md) · [Traceability matrix](phase_1_3_traceability_matrix.md) · [Status register](phase_1_3_status.md)
+Expand and independently qualify the native interface before Phase 2 defines the Python input/output contract and implements the library. This revision establishes requirements and planning gates. Package A has subsequently received explicit execution authorization; its [report](phase_1_3a_qualification.md) and [status](phase_1_3_status.md) record runtime results and pending independent review. All other packages still await explicit authorization. [Common standard](qualification_standard.md) · [Traceability matrix](phase_1_3_traceability_matrix.md) · [Status register](phase_1_3_status.md)
 
 ## Reviewed baseline
 

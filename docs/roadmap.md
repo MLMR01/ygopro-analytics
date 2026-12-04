@@ -17,4 +17,4 @@
 | 6 · Deck and policy optimization | Evaluate decks and policies under card pool, banlist and deck construction constraints | Validate all returned lists against the profile and compare results with baselines on held-out seeds and matchups. |
 | 7 · OpenAI agent integration | Integrate agents against qualified analysis and control interfaces | Verify authorized, reproducible actions, visibility boundaries and failure handling. |
 
-Phase 1.3 is the next proposed implementation stage. Individual packages await explicit authorization. Phase 2A follows independent acceptance of the integrated native gate and separate authorization. [Status register](phase_1_3_status.md) · [Technical risks](technical_risks.md)
+Phase 1.3A has been implemented and qualified for its bounded foundational corpus, with independent review and merge pending. The remainder of Phase 1.3 is proposed: Package B is the next package only after A review and separate explicit authorization. No later package has begun. Phase 2A follows independent acceptance of the integrated native gate and separate authorization. [Status register](phase_1_3_status.md) · [Technical risks](technical_risks.md)
