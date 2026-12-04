@@ -1,0 +1,245 @@
+// Linux pipe interface. Only the trusted supervisor opens the database and config.
+#include "host.h"
+#include <charconv>
+#include <optional>
+
+#include <sys/stat.h>
+#include <signal.h>
+#include <unistd.h>
+
+namespace {
+using namespace host;
+
+struct Config {
+    unsigned rules{};
+    std::array<uint32_t, SEED_COUNT> seed{};
+    std::array<std::vector<uint32_t>, 2> main, extra, pool;
+    std::array<unsigned, 2> lp{}, opening{}, draw{};
+};
+
+Config config(std::istream& in) {
+    Config c;
+    std::string version, trailing;
+    require(bool(in >> version >> c.rules) && version == "host-v1" &&
+            c.rules == (MASTER_RULE_2020 << 16), "CONFIG");
+    for (auto& word : c.seed)
+        require(bool(in >> word), "CONFIG");
+    for (unsigned seat = 0; seat < 2; ++seat) {
+        require(bool(in >> c.lp[seat] >> c.opening[seat] >> c.draw[seat]) &&
+                c.lp[seat] > 0 && c.lp[seat] <= 100000 && c.draw[seat] <= 60, "CONFIG");
+        for (auto* zone : {&c.main[seat], &c.extra[seat]}) {
+            unsigned count;
+            require(bool(in >> count) && count <= (zone == &c.main[seat] ? 60u : 15u), "CONFIG");
+            zone->resize(count);
+            for (auto& code : *zone) {
+                require(bool(in >> code) && code > 0, "CONFIG");
+                c.pool[seat].push_back(code);
+            }
+        }
+        require(c.opening[seat] <= c.main[seat].size(), "CONFIG");
+    }
+    require(!(in >> trailing), "CONFIG");
+    return c;
+}
+
+Observation project(intptr_t duel, unsigned viewer, const std::array<unsigned, 2>& lp) {
+    Observation obs;
+    obs.life = lp;
+    for (uint8_t seat = 0; seat < 2; ++seat) {
+        obs.deckCounts[seat] = query_field_count(duel, seat, LOCATION_DECK);
+        obs.handCounts[seat] = query_field_count(duel, seat, LOCATION_HAND);
+        for (unsigned zone : {LOCATION_HAND, LOCATION_MZONE, LOCATION_SZONE, LOCATION_GRAVE}) {
+            if (zone == LOCATION_HAND && seat != viewer)
+                continue;
+            unsigned count = query_field_count(duel, seat, zone);
+            if (zone == LOCATION_MZONE) count = monsterSlots;
+            if (zone == LOCATION_SZONE) count = spellSlots;
+            for (unsigned slot = 0; slot < count; ++slot) {
+                // Only three fixed-width scalar fields plus the two-word header can be written.
+                std::array<byte, 20> bytes{};
+                constexpr auto flags = QUERY_CODE | QUERY_POSITION | QUERY_ATTACK;
+                int size = query_card(duel, seat, zone, slot, flags, bytes.data(), 0);
+                if (size == LEN_EMPTY) continue;
+                require(size == 20, "QUERY");
+                Reader r(bytes.data(), size);
+                require(r.u32() == 20 && r.u32() == flags, "QUERY");
+                auto code = r.u32();
+                uint32_t location = r.u32();
+                auto position = static_cast<uint8_t>(location >> 24);
+                auto attack = r.u32();
+                const bool visible = seat == viewer || zone == LOCATION_GRAVE || (position & POS_FACEUP);
+                obs.cards.push_back({seat, uint8_t(zone), uint8_t(slot), position,
+                                     visible ? code : 0, visible && zone == LOCATION_MZONE ? attack : 0});
+            }
+        }
+    }
+    return obs;
+}
+
+void prompt(std::ostream& out, unsigned token, const Event& e, const Observation& obs) {
+    writeObservation(out, e.player, obs);
+    out << "prompt " << token << ' ' << unsigned(e.player) << ' ' << unsigned(e.kind)
+        << ' ' << unsigned(e.minimum) << ' ' << unsigned(e.maximum) << ' ' << e.cancelable
+        << ' ' << (e.kind == MSG_SELECT_POSITION ? 0 : e.value);
+    for (unsigned group = 0; group < 6; ++group) {
+        unsigned index = 0;
+        for (const auto& candidate : e.choices[group]) {
+            // Resolve identity only from the seat projection. Hidden choices retain opaque indexes.
+            uint32_t identity = 0;
+            for (const auto& card : obs.cards) {
+                const uint32_t location = card.player | (uint32_t(card.zone) << 8) | (uint32_t(card.slot) << 16);
+                if (location == (candidate.location & 0xffffff) && card.code == candidate.code)
+                    identity = card.code;
+            }
+            out << " [" << group << ',' << index++ << ',' << identity << ',' << candidate.forced << ']';
+        }
+    }
+    out << std::endl;
+}
+
+Response parse(std::istream& in, unsigned token, const Event& e, std::ostream* history) {
+    char line[1200];
+    require(bool(in.getline(line, sizeof line)), "INPUT");
+    std::istringstream fields(line);
+    unsigned id, seat, kind;
+    std::string type, payload, trailing;
+    require(bool(fields >> id >> seat >> kind >> type >> payload) && !(fields >> trailing), "FORMAT");
+    require(id == token && seat == e.player && kind == e.kind, "ASSOCIATION");
+    Response response;
+    if (type == "int") {
+        auto end = payload.data() + payload.size();
+        auto parsed = std::from_chars(payload.data(), end, response.integer);
+        require(parsed.ec == std::errc{} && parsed.ptr == end, "FORMAT");
+        require(e.kind != MSG_SELECT_PLACE &&
+                (e.kind != MSG_SELECT_CARD || (e.cancelable && response.integer == -1)), "TYPE");
+    } else {
+        require(type == "bytes" && !payload.empty() && payload.size() % 2 == 0 &&
+                payload.size() <= 2 * SIZE_RETURN_VALUE, "FORMAT");
+        for (size_t i = 0; i < payload.size(); i += 2) {
+            uint8_t value;
+            const char* begin = payload.data() + i;
+            auto parsed = std::from_chars(begin, begin + 2, value, 16);
+            require(parsed.ec == std::errc{} && parsed.ptr == begin + 2, "FORMAT");
+            response.bytes.push_back(value);
+        }
+        const auto& b = response.bytes;
+        if (e.kind == MSG_SELECT_CARD) {
+            require(b.size() == size_t(b[0]) + 1, "SHAPE");
+        } else {
+            require(e.kind == MSG_SELECT_PLACE && b.size() == 3u * std::max(1u,unsigned(e.minimum)), "SHAPE");
+            for (size_t i = 0; i < b.size(); i += 3)
+                require(b[i] < 2 && ((e.minimum == 0 && b[i+1] == 0) || b[i+1] == LOCATION_MZONE || b[i+1] == LOCATION_SZONE) &&
+                        b[i+2] < 8, "SHAPE");
+        }
+    }
+    if (history) {
+        *history << line << std::endl;
+        require(bool(*history), "JOURNAL");
+    }
+    return response;
+}
+
+void execute(Config& c, Inputs& inputs, std::array<std::istream*,2> in,
+             std::array<std::ostream*,2> out, std::ostream* diagnostic, std::array<std::ofstream,2>& history) {
+    Duel duel(inputs, c.seed);
+    for (uint8_t seat = 0; seat < 2; ++seat) {
+        set_player_info(duel.handle, seat, c.lp[seat], c.opening[seat], c.draw[seat]);
+        for (auto zone : {LOCATION_DECK, LOCATION_EXTRA}) {
+            const auto& cards = zone == LOCATION_DECK ? c.main[seat] : c.extra[seat];
+            for (auto it = cards.rbegin(); it != cards.rend(); ++it)
+                new_card(duel.handle, *it, seat, seat, zone, SEQ_DECKTOP, POS_FACEDOWN_DEFENSE);
+        }
+    }
+    start_duel(duel.handle, c.rules);
+    unsigned token = 0;
+    std::optional<Event> current;
+    bool confirmationPending = false;
+    for (unsigned tick = 0; tick < 10000; ++tick) {
+        auto status = process(duel.handle);
+        require(!inputs.diagnostic[0], "ENGINE");
+        size_t len = status & PROCESSOR_BUFFER_LEN;
+        require(len <= 65536, "CAPACITY");
+        Bytes bytes(len);
+        if (len) require(get_message(duel.handle, bytes.data()) == int(len), "ENGINE");
+        if (diagnostic && len) {
+            for (auto b : bytes) *diagnostic << std::hex << std::setw(2) << std::setfill('0') << unsigned(b);
+            *diagnostic << '\n';
+            require(bool(*diagnostic), "DIAGNOSTIC");
+        }
+        std::vector<Event> events;
+        try { events = protocol::decode(bytes); }
+        catch (const std::runtime_error&) { throw std::runtime_error("PROTOCOL"); }
+        bool waiting = false;
+        for (const auto& e : events) {
+            if (e.kind == MSG_WIN) {
+                for (unsigned seat=0; seat<2; ++seat) {
+                    writeObservation(*out[seat], seat, project(duel.handle,seat,c.lp));
+                    *out[seat] << "win " << unsigned(e.player) << ' ' << e.value << std::endl;
+                }
+                return;
+            }
+            if (e.kind == MSG_DAMAGE)
+                c.lp[e.player] -= std::min(c.lp[e.player], e.value);
+            if (e.kind == MSG_DAMAGE || e.kind == MSG_NEW_TURN || e.kind == MSG_NEW_PHASE)
+                for (auto* channel : out)
+                    *channel << "event " << unsigned(e.kind) << ' ' << unsigned(e.player) << ' ' << e.value << std::endl;
+            if (e.kind == MSG_CONFIRM_CARDS) {
+                confirmationPending = true;
+                for (const auto& card : e.choices[0])
+                    *out[e.player] << "reveal " << card.code << std::endl;
+            }
+            if (e.kind == MSG_RETRY || protocol::is_prompt(e.kind)) {
+                require(!waiting, "PROTOCOL");
+                waiting = true;
+                if (e.kind == MSG_RETRY) {
+                    require(current.has_value(), "PROTOCOL");
+                    *out[current->player] << "rejected " << token << std::endl;
+                } else current = e;
+            }
+        }
+        auto flags = status & PROCESSOR_FLAG;
+        if (confirmationPending && !waiting && flags == PROCESSOR_WAITING) {
+            confirmationPending = false;
+            continue;
+        }
+        require(flags == (waiting ? PROCESSOR_WAITING : PROCESSOR_NONE), "PROTOCOL");
+        if (waiting) {
+            const auto& e = *current;
+            prompt(*out[e.player], ++token, e, project(duel.handle,e.player,c.lp));
+            send(duel.handle, parse(*in[e.player], token, e, diagnostic ? &history[e.player] : nullptr));
+        }
+    }
+    throw std::runtime_error("LIMIT");
+}
+}
+
+int main(int argc, char** argv) {
+    // stdin/stdout belong to seat zero. The supervisor passes separate pipes for seat one.
+    try {
+        require(argc == 6 || argc == 7, "CONFIG");
+        std::ifstream profile(argv[3]), seat1in(argv[4]);
+        std::ofstream seat1out(argv[5]);
+        require(profile && seat1in && seat1out, "CHANNEL");
+        auto c = config(profile);
+        std::ostringstream report;
+        auto inputs = loadInputs(argv[1],argv[2],report,c.pool);
+        std::ofstream diagnostic;
+        std::array<std::ofstream,2> history;
+        if (argc == 7) {
+            require(::mkdir(argv[6], 0700) == 0, "DIAGNOSTIC");
+            fs::path directory(argv[6]);
+            for (unsigned seat = 0; seat < 2; ++seat) {
+                history[seat].open(directory / ("seat" + std::to_string(seat) + ".responses"));
+                require(bool(history[seat]), "JOURNAL");
+            }
+            diagnostic.open(directory / "raw.hex");
+            require(bool(diagnostic), "DIAGNOSTIC");
+        }
+        alarm(60);
+        execute(c,inputs,{&std::cin,&seat1in},{&std::cout,&seat1out},argc == 7 ? &diagnostic : nullptr, history);
+        return 0;
+    } catch (const std::exception& e) {
+        std::cerr << "worker-error " << e.what() << '\n';
+        return 2;
+    }
+}

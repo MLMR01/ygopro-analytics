@@ -20,3 +20,7 @@
 - Which database snapshot or release can be validated and redistributed, if bundling is planned?
 - Which platforms will be supported after Linux x86-64, and what replay equivalence is required?
 - What replay cost and policy visibility constraints should govern combo search and deck inference?
+
+## Corrective worker scope
+
+The v1 worker replaces the variable-length field query with fixed scalar queries and isolates decision transport by seat. The legacy fixture remains a privileged regression program. Supervisor deployment, additional protocol semantics, durable error/version compatibility and reveal tracking outside the tested effects are open. [Corrective action register](phase_1_corrective_actions.md)

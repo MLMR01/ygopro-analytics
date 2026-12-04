@@ -41,3 +41,7 @@ python/           Future binding and analysis packages
 ```
 
 The desktop checkout serves as an audit reference outside the headless build. Distribution boundaries for GPL scripts and card assets remain open. [Licensing](licensing.md)
+
+## Native worker v1
+
+The project now builds two clients of the pinned engine. The original fixture retains its scripted policy and historical trace contract. The external worker uses shared lifecycle, callback, catalog and response-buffer code, the checked protocol decoder, a seat projection and a pipe-based decision loop. The supervisor owns replay manifests and optional privileged journals. Ordered configuration and external controllers provide extension points for future policies and prefix branching. [Native interface v1](native_interface_v1.md)

@@ -7,10 +7,10 @@ int main(int argc, char** argv) {
     try {
         require(argc == 4, "usage: worker CATALOG SCRIPTS cycles|seeds");
         std::ostringstream report;
-        auto inputs = loadInputs(argv[1], argv[2], report);
+        auto inputs = loadInputs(argv[1], argv[2], report, decks);
         if (std::string(argv[3]) == "cycles") {
             for (int i = 0; i < 10000; ++i) {
-                Duel duel(inputs);
+                Duel duel(inputs, seeds);
                 require(duel.handle && !inputs.diagnostic[0], "initialization failed");
             }
             std::cout << "10000 cycles passed\n";

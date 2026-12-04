@@ -32,6 +32,7 @@ private:
 struct Candidate {
     uint32_t code{};
     uint32_t location{};
+    bool forced{};
 };
 
 struct Event {
@@ -39,6 +40,7 @@ struct Event {
     uint8_t player{};
     uint8_t minimum{};
     uint8_t maximum{};
+    bool cancelable{};
     uint32_t value{};
     size_t begin{};
     size_t end{};
