@@ -12,6 +12,7 @@ using namespace host;
 
 struct Config {
     unsigned rules{};
+    bool fieldTargets{};
     std::array<uint32_t, SEED_COUNT> seed{};
     std::array<std::vector<uint32_t>, 2> main, extra, pool;
     std::array<unsigned, 2> lp{}, opening{}, draw{};
@@ -20,8 +21,9 @@ struct Config {
 Config config(std::istream& in) {
     Config c;
     std::string version, trailing;
-    require(bool(in >> version >> c.rules) && version == "host-v1" &&
+    require(bool(in >> version >> c.rules) && (version == "host-v1" || version == "host-v1.2") &&
             c.rules == (MASTER_RULE_2020 << 16), "CONFIG");
+    c.fieldTargets = version == "host-v1.2";
     for (auto& word : c.seed)
         require(bool(in >> word), "CONFIG");
     for (unsigned seat = 0; seat < 2; ++seat) {
@@ -33,6 +35,7 @@ Config config(std::istream& in) {
             zone->resize(count);
             for (auto& code : *zone) {
                 require(bool(in >> code) && code > 0, "CONFIG");
+                require(!isSheepToken(code), "CONFIG generated token in initial deck");
                 c.pool[seat].push_back(code);
             }
         }
@@ -76,13 +79,34 @@ Observation project(intptr_t duel, unsigned viewer, const std::array<unsigned, 2
     return obs;
 }
 
-void prompt(std::ostream& out, unsigned token, const Event& e, const Observation& obs) {
+bool matchesLocation(const VisibleCard& card, uint32_t location) {
+    return card.player == (location & 0xff) &&
+           card.zone == ((location >> 8) & 0xff) &&
+           card.slot == ((location >> 16) & 0xff);
+}
+
+void prompt(std::ostream& out, unsigned token, const Event& e, const Observation& obs,
+            bool fieldTargets) {
     writeObservation(out, e.player, obs);
     if (e.kind == MSG_SELECT_TRIBUTE || e.kind == MSG_SELECT_BATTLECMD)
         for (unsigned group = 0; group < 6; ++group)
             for (unsigned i = 0; i < e.choices[group].size(); ++i)
                 out << "constraint " << token << ' ' << group << ' ' << i << ' '
                     << unsigned(e.choices[group][i].parameter) << '\n';
+    if (fieldTargets && (e.kind == MSG_SELECT_CARD || e.kind == MSG_SELECT_TRIBUTE)) {
+        const auto& candidates = e.choices[0];
+        for (size_t index = 0; index < candidates.size(); ++index) {
+            // Only associate candidates with monster slots present in this seat's view.
+            // A face-down slot is public, even when the occupying card's code is private.
+            for (const auto& card : obs.cards) {
+                if (card.zone == LOCATION_MZONE && matchesLocation(card, candidates[index].location)) {
+                    out << "target " << token << ' ' << index << ' ' << unsigned(card.player)
+                        << ' ' << unsigned(card.zone) << ' ' << unsigned(card.slot) << '\n';
+                    break;
+                }
+            }
+        }
+    }
     out << "prompt " << token << ' ' << unsigned(e.player) << ' ' << unsigned(e.kind)
         << ' ' << unsigned(e.minimum) << ' ' << unsigned(e.maximum) << ' ' << e.cancelable
         << ' ' << (e.kind == MSG_SELECT_POSITION ? 0 : e.value);
@@ -92,8 +116,7 @@ void prompt(std::ostream& out, unsigned token, const Event& e, const Observation
             // Resolve identity only from the seat projection. Hidden choices retain opaque indexes.
             uint32_t identity = 0;
             for (const auto& card : obs.cards) {
-                const uint32_t location = card.player | (uint32_t(card.zone) << 8) | (uint32_t(card.slot) << 16);
-                if (location == (candidate.location & 0xffffff) && card.code == candidate.code)
+                if (matchesLocation(card, candidate.location) && card.code == candidate.code)
                     identity = card.code;
             }
             // A deck-search selection authorizes these candidates for the choosing seat only.
@@ -214,7 +237,7 @@ void execute(Config& c, Inputs& inputs, std::array<std::istream*,2> in,
         require(flags == (waiting ? PROCESSOR_WAITING : PROCESSOR_NONE), "PROTOCOL");
         if (waiting) {
             const auto& e = *current;
-            prompt(*out[e.player], ++token, e, project(duel.handle,e.player,c.lp));
+            prompt(*out[e.player], ++token, e, project(duel.handle,e.player,c.lp), c.fieldTargets);
             send(duel.handle, parse(*in[e.player], token, e, diagnostic ? &history[e.player] : nullptr));
         }
     }
@@ -227,6 +250,10 @@ int main(int argc, char** argv) {
     try {
         if (argc == 2 && std::string(argv[1]) == "--interface-version") {
             std::cout << "native-worker/1.1\n";
+            return 0;
+        }
+        if (argc == 2 && std::string(argv[1]) == "--interface-versions") {
+            std::cout << "native-worker/1.1 native-worker/1.2\n";
             return 0;
         }
         require(argc == 6 || argc == 7, "CONFIG");
