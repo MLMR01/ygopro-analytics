@@ -26,6 +26,13 @@ using protocol::Event;
 namespace fs = std::filesystem;
 constexpr size_t monsterSlots = 7;
 constexpr size_t spellSlots = 8;
+constexpr uint32_t scapegoat = 73915051;
+constexpr uint32_t firstSheepToken = 73915052;
+constexpr uint32_t lastSheepToken = 73915055;
+
+constexpr bool isSheepToken(uint32_t code) {
+    return code >= firstSheepToken && code <= lastSheepToken;
+}
 
 void require(bool condition, const std::string& message) {
     if (!condition)
@@ -99,8 +106,8 @@ Inputs loadInputs(const fs::path& database, const fs::path& scripts, std::ostrea
     auto pool = decks;
     // Generated-card dependencies of the pinned Scapegoat script, not duel deck entries.
     for (const auto& deck : decks)
-        if (std::find(deck.begin(), deck.end(), 73915051u) != deck.end())
-            for (uint32_t token = 73915052; token <= 73915055; ++token) pool[0].push_back(token);
+        if (std::find(deck.begin(), deck.end(), scapegoat) != deck.end())
+            for (uint32_t token = firstSheepToken; token <= lastSheepToken; ++token) pool[0].push_back(token);
     for (const auto& deck : pool) {
         for (const auto code : deck) {
             if (inputs.cards.count(code))
@@ -111,7 +118,7 @@ Inputs loadInputs(const fs::path& database, const fs::path& scripts, std::ostrea
             card_data data{};
             data.code = code;
             data.alias = sqlite3_column_int(query.get(), 0);
-            require(data.alias == 0 || (code >= 73915053 && code <= 73915055 && data.alias == 73915052),
+            require(data.alias == 0 || (isSheepToken(code) && code != firstSheepToken && data.alias == firstSheepToken),
                     "fixture expects original card codes or qualified Sheep Token aliases");
             data.set_setcode(static_cast<uint64_t>(sqlite3_column_int64(query.get(), 1)));
             data.type = sqlite3_column_int(query.get(), 2);

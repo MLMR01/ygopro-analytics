@@ -1,0 +1,80 @@
+{
+  "profile_sha256": "a5977af356292ec59fb75bb7421677ecbe99c508970f7e546da949c7b8cf344b",
+  "results": [
+    {
+      "revision": "main",
+      "run": 1,
+      "status": 1,
+      "seat_bytes": [
+        0,
+        0
+      ],
+      "stderr": [
+        "worker-error ENGINE",
+        "Indirect leak of 80 byte(s) in 2 object(s) allocated from:",
+        "Indirect leak of 48 byte(s) in 1 object(s) allocated from:",
+        "SUMMARY: AddressSanitizer: 128 byte(s) leaked in 3 allocation(s)."
+      ]
+    },
+    {
+      "revision": "main",
+      "run": 2,
+      "status": 1,
+      "seat_bytes": [
+        0,
+        0
+      ],
+      "stderr": [
+        "worker-error ENGINE",
+        "Indirect leak of 80 byte(s) in 2 object(s) allocated from:",
+        "Indirect leak of 48 byte(s) in 1 object(s) allocated from:",
+        "SUMMARY: AddressSanitizer: 128 byte(s) leaked in 3 allocation(s)."
+      ]
+    },
+    {
+      "revision": "main",
+      "run": 3,
+      "status": 1,
+      "seat_bytes": [
+        0,
+        0
+      ],
+      "stderr": [
+        "worker-error ENGINE",
+        "Indirect leak of 80 byte(s) in 2 object(s) allocated from:",
+        "Indirect leak of 48 byte(s) in 1 object(s) allocated from:",
+        "SUMMARY: AddressSanitizer: 128 byte(s) leaked in 3 allocation(s)."
+      ]
+    },
+    {
+      "revision": "candidate",
+      "run": 1,
+      "status": 2,
+      "seat_bytes": [
+        0,
+        0
+      ],
+      "stderr": "worker-error CONFIG generated token in initial deck\n"
+    },
+    {
+      "revision": "candidate",
+      "run": 2,
+      "status": 2,
+      "seat_bytes": [
+        0,
+        0
+      ],
+      "stderr": "worker-error CONFIG generated token in initial deck\n"
+    },
+    {
+      "revision": "candidate",
+      "run": 3,
+      "status": 2,
+      "seat_bytes": [
+        0,
+        0
+      ],
+      "stderr": "worker-error CONFIG generated token in initial deck\n"
+    }
+  ]
+}

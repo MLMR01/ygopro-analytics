@@ -52,5 +52,6 @@ $(BUILD)/foundational-protocol-test: tests/foundational_protocol.cpp native/prot
 check-foundational: $(BUILD)/duel-worker $(BUILD)/foundational-protocol-test
 	"$(BUILD)/foundational-protocol-test"
 	python3 qualification/foundational/run.py "$(BUILD)/duel-worker" "$(INPUTS)" --output "$(BUILD)/foundational.json"
+	python3 qualification/foundational/corrective.py "$(BUILD)/duel-worker" "$(INPUTS)" --output "$(BUILD)/corrective.json"
 
 check: check-foundational

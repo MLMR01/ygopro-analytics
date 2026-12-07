@@ -2,6 +2,8 @@
 
 **Recommendation: GO for the bounded Package 1.3A corpus, subject to independent review before merge.** This is an implementation/test-author recommendation, not an independent sign-off or authorization for Package B or Phase 2. All claims below concern the listed cards, custom initial conditions, fixed pins and Linux environment. The final Phase 1.3H system gate remains NOT AUTHORIZED.
 
+The independent review of merged PR #6 subsequently issued NO-GO. The [final corrective review](phase_1_3a_functional_requalification.md#final-corrective-action-verification) records the disposition on the later candidate.
+
 ## Baseline and scope
 
 The branch starts at main `5cd6f27d144342c1b5c008a283977a4b291ac54d`. Reviewed inputs were AGENTS.md, the master plan and common standard, Phase 1 build evidence, the Phase 1.1 report, Phase 1.2 corrective report/contract/evidence, native sources, tests and CI. Historical Q1/Q2 corrections remain intact: the worker never calls the fixture policy, raw frames stay diagnostic, and each seat has separate pipes. Q3/Q4 fixed-ABI and supervisor limitations remain explicit.
