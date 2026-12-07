@@ -37,3 +37,14 @@ The v1 worker replaces the variable-length field query with fixed scalar queries
 | A-06 / medium | Fixed 20-byte scalar queries, process-global callbacks and trusted supervisor boundary are unchanged. | No universal ABI capacity guarantee, hostile-local-user sandbox, cross-platform determinism or crash-recovery guarantee. Existing Q3/Q4 limitations persist. |
 
 Independent review must validate the package's oracle choices, evidence, versioning and visibility scope before merge. Passing A does not authorize B or Phase 2. [Package report](phase_1_3a_qualification.md)
+
+### Final corrective candidate, 57263b5
+
+| Finding | Verified disposition | Remaining boundary |
+| --- | --- | --- |
+| IR-A01, High — indistinguishable targets | Closed on profile 1.2 for the qualified public monster slots. Selecting by position produced the expected destroyed instance and 400 or zero battle damage across reordered candidates. | Legacy 1.1 controllers need to opt in. Other prompt families, overlays and new mechanics require separate qualification. |
+| IR-A04, Medium — suspended opening-draw allocation | Closed for the original Sheep Token setup path. The malformed entry is rejected during profile parsing. The matching instrumented PR #6 control demonstrates sensitivity to the reported 128 bytes. | Early validation removes this route into the suspended OCGCore processor. Arbitrary in-engine interruptions and unrelated generated cards remain unqualified. |
+| IR-A02, Medium — stale merge and review record | The register distinguishes PR #6's merge, its independent NO-GO and the candidate's final result. | The project owner retains acceptance and package authorization. |
+| IR-A03, Medium — card-specific visibility | The tested battle projections and both-seat concealment checks passed. | Each future card pool needs visibility checks for its own private selections and legal disclosures. |
+
+[Fresh test results and residual limitations](phase_1_3a_functional_requalification.md#final-corrective-action-verification)
