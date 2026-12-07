@@ -1,6 +1,6 @@
 # Phase 1.3 requirements traceability matrix
 
-Package A now links executed runtime evidence; independent review remains pending. Other packages remain proposed, with reserved test IDs and pending evidence. PASS below is bounded to the linked fixture/oracle, not general card or mechanic certification. The master plan retains the narrower historical baseline.
+Package A status refers to the final corrective candidate `57263b5` and its controlled fixtures. The earlier independent decision on PR #6 remains in the [original review](phase_1_3a_independent_review.md). Later packages retain their planned status.
 
 Allowed qualification statuses are **NOT STARTED**, **IN PROGRESS**, **PASS**, **FAIL**, **BLOCKED**, **PARTIALLY QUALIFIED** and **NOT APPLICABLE**. Assign PASS only with linked runtime evidence and reviewed oracles. Record partial coverage, blocker evidence or applicability rationale alongside the status.
 
@@ -19,9 +19,9 @@ Allowed qualification statuses are **NOT STARTED**, **IN PROGRESS**, **PASS**, *
 | FND-09 | Destruction | Raigeki | Eligible opposing monsters are destroyed | Movement, reason, public zone | `T-FND-09` | [A report](phase_1_3a_qualification.md#requirement-results), [raw results](../qualification/results-1.3a/release.json) | PASS | Protected monster survives |
 | FND-10 | Banishment | Soul Release | Selected graveyard cards are banished | Selection, movement, banished zone | `T-FND-10` | [A report](phase_1_3a_qualification.md#requirement-results), [raw results](../qualification/results-1.3a/release.json) | PASS | Out-of-range or ineligible target |
 | FND-11 | Returning to hand | Compulsory Evacuation Device | Target returns to owner's hand where applicable | Target, movement, private hand | `T-FND-11` | [A report](phase_1_3a_qualification.md#requirement-results), [raw results](../qualification/results-1.3a/release.json) | PASS | Target leaves before resolution |
-| FND-12 | Battle and damage calculation | Gargoyle vs Summoned Skull | Attack, destruction and LP reconcile | Battle command, attack, damage, movement | `T-FND-12` | [A report](phase_1_3a_qualification.md#requirement-results), [raw results](../qualification/results-1.3a/release.json) | PASS | Illegal attack target |
+| FND-12 | Battle and damage calculation | Gargoyle / Summoned Skull and Celtic Guardian / two Gargoyles | Select a public slot by opaque index, reconcile LP and destroyed instance | Battle command, kind 15, target association, damage and movement | `T-FND-12`, `T-FND-12-TARGET-*` | [Functional and instrumented runs](phase_1_3a_functional_requalification.md#final-corrective-action-verification) | PASS | Version 1.1 lacks the same-code slot association. Other selection families need their own evidence. |
 | FND-13 | Battle position changes | Gargoyle | Legal position change reflected in field | Idle, position, position change | `T-FND-13` | [A report](phase_1_3a_qualification.md#requirement-results), [raw results](../qualification/results-1.3a/release.json) | PASS | Prohibited second change |
-| FND-14 | Token generation | Scapegoat | Four token records and legal slots appear | Special summon, placement, token catalog | `T-FND-14` | [A report](phase_1_3a_qualification.md#requirement-results), [raw results](../qualification/results-1.3a/release.json) | PASS | Insufficient legal zones |
+| FND-14 | Token generation and setup validation | Scapegoat, original malformed 73915053 opening deck | Four Sheep Tokens generated on field. Reject all four generated-only IDs from initial zones and exit cleanly. | Special summon, placement, token catalog, profile parser | `T-FND-14`, `T-FND-14-PROFILE`, `T-FND-14-GENERATED` | [Original profile and instrumented control](phase_1_3a_functional_requalification.md#final-corrective-action-verification) | PASS | Other generated families and interruptions inside other engine processors remain unqualified. |
 
 ## Package 1.3B
 

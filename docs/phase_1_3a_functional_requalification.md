@@ -1,6 +1,71 @@
 # Phase 1.3A functional requalification
 
-## Executive decision
+## Final corrective action verification
+
+**GO recommendation for Phase 1.3B using corrective candidate `57263b5f7ae24bb76621d64ae3a647749d9e7788` as its accepted prerequisite.** All mandatory A regressions passed. Both corrective findings are closed within the tested operating envelope. The review branch carries the exact measured candidate and adds its contract, evidence and registers. PR approval, selection of the integration baseline and authorization to begin B remain with the project owner. The original NO-GO still describes the uncorrected merge `41f77ae4597881706338a506f10d8d18f04337c6`. [Corrective PR #7](https://github.com/MLMR01/ygopro-analytics/pull/7)
+
+### Closure evidence
+
+| Required verification | Result from this run | Disposition |
+| --- | --- | --- |
+| 25 original scenarios | 25/25 recorded and replayed in separate workers in release and instrumented builds. Both full result files matched the original release artifact byte for byte, including game events, both seat views and response histories. The separate checkpoint reader also verified all 14 positive end states. | PASS |
+| Historical regressions | Phase 1's original trace and all three Phase 1.2 replay digests matched. The Phase 1.1 extended run completed 100 historical record/replay pairs, 1,000 seeded wins, 10,000 in-process duel create/destroy cycles and 100,000 generated valid decoder inputs. | PASS |
+| FND-12 / IR-A01 | The separate observer repeated 100/100 complete battles (four position/layout combinations, 25 each). Selection used the acting seat's slot association. The chosen Gargoyle moved from that slot to the grave. Attacking attack position dealt 400 LP, attacking defense dealt zero. The release and instrumented corrective suites also passed retry, duplicate-code Tribute, legacy and both-seat privacy cases. | CLOSED for the tested choices |
+| FND-14 functional | The separate observer rejected 32/32 profiles and then completed 32/32 valid Scapegoat duels. In each full suite the candidate passed 96 rejected-profile invocations and the four-token real-script record/replay. | CLOSED for initial Sheep Tokens and their aliases |
+| FND-14 / IR-A04 cleanup | In three same-runtime control launches the old worker exited 1. Each reported 48 bytes for a set and 80 bytes for two nodes in the opening draw. In three corrected launches the exact same profile exited 2 with only `worker-error CONFIG generated token in initial deck`. Both seat outputs were empty in all six runs. ASan/LSan and UBSan emitted no diagnostic on the corrected runs. | Original 128-byte leak reproducible on the control and absent on the candidate |
+| Interface and registers | Compared the documented kind-15 example byte for byte with three consecutive addressed-seat lines and checked both response frames, opponent stream, concealed target, kind-20 mapping, retry and legacy evidence. Executed both version discovery commands. Updated FND-12/14 traceability, the A/B status distinction and IR-A01–04 dispositions. | PASS |
+
+The original host treated a generated alias as an ordinary deck card. On the reported opening draw, a missing-card callback diagnostic stopped execution while the pinned core held a temporary `card_set` in the draw processor. Source inspection locates its allocation and assignment to `ptr1` in step 0 and its deletion in step 1. The old control's allocation stacks and repeated LSan totals corroborate this ownership. The correction rejects IDs 73915052–73915055 during profile parsing for both players and both initial zones, before creating a duel. The tested error path therefore has no draw allocation to release. Normal Lua generation still loads the four callback records. [Pinned draw implementation](https://github.com/Fluorohydride/ygopro-core/blob/e5ce3178a7d78d3d31de0ef40993cb83b34772ce/operations.cpp#L384)
+
+The resource comparison used the same freshly instrumented OCGCore/Lua shared library, SQLite object, inputs, sanitizer settings and captured malformed profile for both executables. Leak detection was enabled and UBSan halted on an error. The expected configuration exit code is 2. The old release worker's generic exit 2 alone could not establish the cleanup result. [Exact profile](../qualification/results-1.3a-final/original-token.v1) · [Per-run outcomes](../qualification/results-1.3a-final/profile-runs.json) · [Control allocation stack](../qualification/results-1.3a-final/control.stderr) · [Candidate stderr](../qualification/results-1.3a-final/candidate.stderr)
+
+### Commands and provenance
+
+A new worktree used candidate tree `243b0c7153c71e0412c479422c69f5085e3b1dc0` plus the earlier report. Before execution the candidate and the worktree had identical native sources, Makefile, lockfile, tests, qualification programs and tools. The corrective PR makes the candidate SHA addressable. The build fetched pristine pinned inputs and compiled the shared core, Lua, SQLite and both native executables. The pin and environment table in IQ applies to these runs. Full commands emitted by Make, the suite outputs, input hashes and result hashes accompany this report. [Verification manifest](../qualification/results-1.3a-final/verification.json) · [Release log](../qualification/results-1.3a-final/release-check.log) · [Instrumented log](../qualification/results-1.3a-final/instrumented-check.log) · [Historical summary](../qualification/results-1.3a-final/historical.json)
+
+```bash
+make inputs
+make -j2 check
+bash qualification/sanitize.sh
+# Extended historical driver writes to qualification/results. Preserve the previous evidence.
+cp -a qualification/results build/pre-historical
+bash qualification/run.sh
+cp -a qualification/results build/current-historical
+cp -a build/pre-historical/. qualification/results/
+cmp build/foundational.json qualification/results-1.3a/release.json
+cmp build/sanitize/foundational.json build/foundational.json
+cmp build/sanitize/corrective.json build/corrective.json
+python3 ../independent_checkpoints.py
+python3 ../functional_measure.py
+build/duel-worker --interface-version
+build/duel-worker --interface-versions
+```
+
+The earlier functional study's observer is reproduced in the appendix. To rerun it, keep the PR #6 control worker at the documented sibling path and copy the checked-in original-token.v1 to the observer's token.v1 input path. The checkpoint reader used for the independent positive-state assertions is included in the [evidence directory](../qualification/results-1.3a-final/checkpoints.py). The direct original-profile comparison can be repeated from this PR checkout as follows. The control sources are extracted into the build directory. Both executables use the candidate's freshly instrumented shared dependencies.
+
+```bash
+mkdir -p build/old-native/obj
+git archive 41f77ae4597881706338a506f10d8d18f04337c6 native | tar -x -C build/old-native
+flags=(-std=c++17 -O2 -fsanitize=address,undefined -fno-omit-frame-pointer
+       -Wall -Wextra -Werror -Ibuild/old-native/native -isystem build/inputs/core
+       -isystem build/inputs/sqlite)
+g++ "${flags[@]}" -c build/old-native/native/worker/main.cpp -o build/old-native/obj/main.o
+g++ "${flags[@]}" -c build/old-native/native/protocol.cpp -o build/old-native/obj/protocol.o
+g++ -fsanitize=address,undefined build/old-native/obj/{main,protocol}.o build/sanitize/sqlite.o \
+    -Lbuild/sanitize -locgcore -Wl,-rpath,'$ORIGIN/../sanitize' -pthread -lm -o build/old-native/duel-worker
+export ASAN_OPTIONS=detect_leaks=1 UBSAN_OPTIONS=print_stacktrace=1:halt_on_error=1
+for worker in build/old-native/duel-worker build/sanitize/duel-worker; do
+  for i in 1 2 3; do
+    "$worker" build/inputs/cards.cdb build/inputs/scripts \
+      qualification/results-1.3a-final/original-token.v1 /dev/null "build/token-seat1-$i" < /dev/null
+    echo "exit $?"
+  done
+done
+```
+
+**Remaining limits.** The recommendation covers the named Linux pins, local worker-per-duel model, tested battle projections and initial Sheep Token rejection. Other generated families, arbitrary mid-processor exceptions, cross-platform determinism, hostile deployment, broader hidden-information policies and advanced summons remain outside this verification. No required verification was blocked. This technical recommendation records observed behavior and does not substitute for a maintainer's PR approval. [1.2 contract](native_interface_v1_2.md) · [Traceability](phase_1_3_traceability_matrix.md) · [Status](phase_1_3_status.md) · [Risk register](technical_risks.md)
+
+## Earlier functional-only decision
 
 **NO-GO for published main. CONDITIONAL GO for the local corrective candidate within the tested Phase 1.3A envelope.** Both builds reproduced the 25 historical record/replay scenarios exactly. Only the candidate met the two additional mandatory requirements. Its controller deliberately selected either same-code defender by public position, and its worker rejected every tested initial Sheep Token entry before emitting game data. Each rejection was followed by a successful Scapegoat duel in a fresh process.
 
@@ -127,7 +192,7 @@ Effective rate was **72.4 completed workers per second** using the sum of timed 
 | Completeness | The addressed seat had sufficient information for the tested choice and both seats agreed on public battle outcomes. Private substitutions, authorized reveals and legacy redaction passed their fixture assertions. There is no complete contract for arbitrary mechanics, hidden zones, accumulated player knowledge or every prompt. Public release documentation currently ends at v1.1. |
 | Traceability | Ordered profiles and seed words identify the setup. Prompt token, seat, kind and payload identify the decision. Separate journals, seat outputs and privileged batch hashes identify its consequences. The binary and input hashes above delimit where the observed repeatability applies. |
 
-## Disposition and outstanding requirements
+## Disposition at the earlier functional-only review
 
 1. **Published main — NO-GO.** IR-A01 still prevents a deliberate same-code battle choice through the supported interface. IR-A04 still surfaces this invalid deck as an engine failure. Correctly calculated battle and generated-token outcomes on valid profiles are retained.
 2. **Local corrective candidate — CONDITIONAL GO for bounded functional readiness.** All mandatory functional checks passed in this environment. No further functional blocker was observed on the measured candidate. Its 1.2 field association and token-specific error still need to be documented and attached to an independently reviewed, shared revision before Phase 1.3B can use it as a prerequisite. Any subsequent source change needs equivalence evidence or a rerun.

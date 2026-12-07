@@ -1,0 +1,25 @@
+worker-error ENGINE
+
+=================================================================
+==18191==ERROR: LeakSanitizer: detected memory leaks
+
+Indirect leak of 80 byte(s) in 2 object(s) allocated from:
+    #0 0x7f069b395778 in operator new(unsigned long) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:95
+    #1 0x7f06997abbdc in std::enable_if<std::is_same<card*, std::iterator_traits<__gnu_cxx::__normal_iterator<card**, std::vector<card*, std::allocator<card*> > > >::value_type>::value, void>::type std::_Rb_tree<card*, card*, std::_Identity<card*>, card_sort, std::allocator<card*> >::_M_insert_range_unique<__gnu_cxx::__normal_iterator<card**, std::vector<card*, std::allocator<card*> > > >(__gnu_cxx::__normal_iterator<card**, std::vector<card*, std::allocator<card*> > >, __gnu_cxx::__normal_iterator<card**, std::vector<card*, std::allocator<card*> > >) (/workspace/work/final-verification/build/old-native/../sanitize/libocgcore.so+0x150cbdc) (BuildId: 8957665f45004fd213968daeba8dd9cd3b8cc491)
+    #2 0x7f06999966e2 in field::draw(unsigned short, effect*, unsigned int, unsigned char, unsigned char, int) (/workspace/work/final-verification/build/old-native/../sanitize/libocgcore.so+0x16f76e2) (BuildId: 8957665f45004fd213968daeba8dd9cd3b8cc491)
+    #3 0x7f0699c2fdee in field::process() (/workspace/work/final-verification/build/old-native/../sanitize/libocgcore.so+0x1990dee) (BuildId: 8957665f45004fd213968daeba8dd9cd3b8cc491)
+    #4 0x7f06998ac122 in process (/workspace/work/final-verification/build/old-native/../sanitize/libocgcore.so+0x160d122) (BuildId: 8957665f45004fd213968daeba8dd9cd3b8cc491)
+    #5 0x56444672d6ed in (anonymous namespace)::execute((anonymous namespace)::Config&, host::Inputs&, std::array<std::istream*, 2ul>, std::array<std::ostream*, 2ul>, std::ostream*, std::array<std::basic_ofstream<char, std::char_traits<char> >, 2ul>&) [clone .constprop.0] (/workspace/work/final-verification/build/old-native/duel-worker+0x6f26ed) (BuildId: 342b63167a3e527ee2c9feddc07a1d261d986c81)
+    #6 0x56444670ad35 in main (/workspace/work/final-verification/build/old-native/duel-worker+0x6cfd35) (BuildId: 342b63167a3e527ee2c9feddc07a1d261d986c81)
+    #7 0x7f069773cca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: 5e5b51f4c39af9ac589408c1dc432ba390a273cc)
+
+Indirect leak of 48 byte(s) in 1 object(s) allocated from:
+    #0 0x7f069b395778 in operator new(unsigned long) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:95
+    #1 0x7f0699996371 in field::draw(unsigned short, effect*, unsigned int, unsigned char, unsigned char, int) (/workspace/work/final-verification/build/old-native/../sanitize/libocgcore.so+0x16f7371) (BuildId: 8957665f45004fd213968daeba8dd9cd3b8cc491)
+    #2 0x7f0699c2fdee in field::process() (/workspace/work/final-verification/build/old-native/../sanitize/libocgcore.so+0x1990dee) (BuildId: 8957665f45004fd213968daeba8dd9cd3b8cc491)
+    #3 0x7f06998ac122 in process (/workspace/work/final-verification/build/old-native/../sanitize/libocgcore.so+0x160d122) (BuildId: 8957665f45004fd213968daeba8dd9cd3b8cc491)
+    #4 0x56444672d6ed in (anonymous namespace)::execute((anonymous namespace)::Config&, host::Inputs&, std::array<std::istream*, 2ul>, std::array<std::ostream*, 2ul>, std::ostream*, std::array<std::basic_ofstream<char, std::char_traits<char> >, 2ul>&) [clone .constprop.0] (/workspace/work/final-verification/build/old-native/duel-worker+0x6f26ed) (BuildId: 342b63167a3e527ee2c9feddc07a1d261d986c81)
+    #5 0x56444670ad35 in main (/workspace/work/final-verification/build/old-native/duel-worker+0x6cfd35) (BuildId: 342b63167a3e527ee2c9feddc07a1d261d986c81)
+    #6 0x7f069773cca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: 5e5b51f4c39af9ac589408c1dc432ba390a273cc)
+
+SUMMARY: AddressSanitizer: 128 byte(s) leaked in 3 allocation(s).

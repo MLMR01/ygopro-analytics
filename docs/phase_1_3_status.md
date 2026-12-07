@@ -1,10 +1,10 @@
 # Phase 1.3 qualification status
 
-Only Package A was explicitly authorized for execution by the user after the planning PR merged. Its runtime qualification is complete for the documented corpus; independent review and merge remain pending. No later package is authorized. See the [master plan](phase_1_3_master_plan.md) and [matrix](phase_1_3_traceability_matrix.md).
+Package A results are revision-specific. PR #6 merged before the independent NO-GO. The final review evaluates the corrective candidate `57263b5`. The authorization column records what the project owner has approved. [Final review](phase_1_3a_functional_requalification.md#final-corrective-action-verification) · [Matrix](phase_1_3_traceability_matrix.md)
 
 | Package | Description | Prerequisites | Implementation | Qualification | Independent review | PR | Open findings / prerequisites to verify | Authorization | Final disposition |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1.3A | Foundational mechanics | Phase 1.2 native baseline | Implemented | PASS (bounded corpus) | PENDING | [#6](https://github.com/MLMR01/ygopro-analytics/pull/6) | [Residual limits and review gate](phase_1_3a_qualification.md) | AUTHORIZED: A only | GO recommendation; NOT MERGED |
+| 1.3A | Foundational mechanics | Phase 1.2 native baseline | PR #6 plus corrective candidate `57263b5` | PASS for all 14 on this candidate | Initial NO-GO on #6, final verification complete on candidate | [#6](https://github.com/MLMR01/ygopro-analytics/pull/6) and [#7](https://github.com/MLMR01/ygopro-analytics/pull/7) | [Bounded closure and limitations](phase_1_3a_functional_requalification.md#final-corrective-action-verification) | AUTHORIZED for A | Candidate recommended for use as B prerequisite upon acceptance |
 | 1.3B | Advanced summoning | A and applicable C interfaces | NOT STARTED | NOT STARTED | NOT STARTED | Pending | Extra Deck metadata, overlays and zone rules | NOT AUTHORIZED | Pending |
 | 1.3C | Chain and effect resolution | A and relevant B fixtures | NOT STARTED | NOT STARTED | NOT STARTED | Pending | Costs, timing, negation and projection | NOT AUTHORIZED | Pending |
 | 1.3D | Gods and exceptional mechanics | Relevant A–C evidence | NOT STARTED | NOT STARTED | NOT STARTED | Pending | Ownership, LP conversion and form timing | NOT AUTHORIZED | Pending |

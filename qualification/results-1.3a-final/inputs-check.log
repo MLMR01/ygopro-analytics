@@ -1,0 +1,7 @@
+./tools/fetch-inputs.sh "build/inputs"
+build/inputs/.stage.wpmybA/lua-5.4.8.tar.gz: OK
+build/inputs/lua-5.4.8.tar.gz: OK
+build/inputs/.stage.wpmybA/sqlite-amalgamation-3500400.zip: OK
+build/inputs/sqlite-amalgamation-3500400.zip: OK
+build/inputs/.stage.wpmybA/cards.cdb: OK
+build/inputs/cards.cdb: OK

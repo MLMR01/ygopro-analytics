@@ -161,3 +161,7 @@ The first battle failed closed because card-selection cancellation value 2 was n
 Pot of Greed with only one card remaining was observed to be unavailable for activation. This corrects the proposed matrix near-miss oracle and is not a deck-out claim. Tests use custom small decks and zero turn draws, not tournament legality. Historical stress numbers do not qualify randomized A gameplay, external-worker lifecycle stress or the future H system gate. Hosted CI is tracked on the dedicated pull request; local evidence does not substitute for an observed hosted run.
 
 See the [A qualification report](phase_1_3a_qualification.md), [interface extension](native_interface_v1_1.md), [traceability matrix](phase_1_3_traceability_matrix.md) and [status register](phase_1_3_status.md). Independent review and separate authorization are required before merge and progression respectively.
+
+## Phase 1.3A final corrective verification
+
+Reviewed native and test source at `57263b5f7ae24bb76621d64ae3a647749d9e7788` on the corrective branch. The independent report records the original NO-GO for PR #6, the exact build and regression commands, a same-runtime positive control for the original 128-byte leak, and the candidate-specific recommendation. The phase status and FND-12/FND-14 rows now refer to that revision. [Final verification and commands](phase_1_3a_functional_requalification.md#final-corrective-action-verification) · [Hashes and run inventory](../qualification/results-1.3a-final/verification.json) · [PR #7](https://github.com/MLMR01/ygopro-analytics/pull/7)

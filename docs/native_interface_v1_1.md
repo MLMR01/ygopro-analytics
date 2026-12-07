@@ -2,6 +2,8 @@
 
 This additive, Linux-only extension retains the [v1 transport, configuration, errors, archive and trust boundary](native_interface_v1.md). Query the executable with `duel-worker --interface-version`; it prints `native-worker/1.1` without creating a duel. Profiles remain `host-v1` and use exactly the same rules, seeds, ordered Main/Extra lists and initial resources. No new setup privileges or injected board state were introduced. Old fixture transcripts are unchanged.
 
+For opt-in monster-slot associations and the generated-token validation error, see [native worker 1.2](native_interface_v1_2.md).
+
 ## Additional decisions and constraints
 
 Before a battle or Tribute prompt, the addressed seat receives zero or more `constraint TOKEN GROUP INDEX PARAMETER` lines. These refer to the following prompt's candidates, contain no card identities, and must be retained by the controller until it answers that token.

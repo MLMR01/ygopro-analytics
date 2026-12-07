@@ -1,0 +1,50 @@
+mkdir -p "build/sanitize"
+test -f "build/inputs/core/ocgapi.h" -a -f "build/inputs/lua/src/lua.h"
+gcc -fsanitize=address,undefined -fno-omit-frame-pointer -std=c11 -O2 -DSQLITE_OMIT_LOAD_EXTENSION -c "build/inputs/sqlite/sqlite3.c" -o "build/sanitize/sqlite.o"
+g++ -fsanitize=address,undefined -fno-omit-frame-pointer -std=c++14 -O2 -fPIC -shared -fvisibility=hidden -DLUA_USE_LINUX -I "build/inputs/lua/src" \
+	-o "build/sanitize/libocgcore.so" build/inputs/core/card.cpp build/inputs/core/duel.cpp build/inputs/core/effect.cpp build/inputs/core/field.cpp build/inputs/core/group.cpp build/inputs/core/interpreter.cpp build/inputs/core/libcard.cpp build/inputs/core/libdebug.cpp build/inputs/core/libduel.cpp build/inputs/core/libeffect.cpp build/inputs/core/libgroup.cpp build/inputs/core/mem.cpp build/inputs/core/ocgapi.cpp build/inputs/core/operations.cpp build/inputs/core/playerop.cpp build/inputs/core/processor.cpp build/inputs/core/scriptlib.cpp -x c++ build/inputs/lua/src/lapi.c build/inputs/lua/src/lauxlib.c build/inputs/lua/src/lbaselib.c build/inputs/lua/src/lcode.c build/inputs/lua/src/lcorolib.c build/inputs/lua/src/lctype.c build/inputs/lua/src/ldblib.c build/inputs/lua/src/ldebug.c build/inputs/lua/src/ldo.c build/inputs/lua/src/ldump.c build/inputs/lua/src/lfunc.c build/inputs/lua/src/lgc.c build/inputs/lua/src/liolib.c build/inputs/lua/src/llex.c build/inputs/lua/src/lmathlib.c build/inputs/lua/src/lmem.c build/inputs/lua/src/loadlib.c build/inputs/lua/src/lobject.c build/inputs/lua/src/lopcodes.c build/inputs/lua/src/loslib.c build/inputs/lua/src/lparser.c build/inputs/lua/src/lstate.c build/inputs/lua/src/lstring.c build/inputs/lua/src/lstrlib.c build/inputs/lua/src/ltable.c build/inputs/lua/src/ltablib.c build/inputs/lua/src/ltm.c build/inputs/lua/src/lundump.c build/inputs/lua/src/lutf8lib.c build/inputs/lua/src/lvm.c build/inputs/lua/src/lzio.c -x none -ldl -lm
+g++ -fsanitize=address,undefined -fno-omit-frame-pointer -std=c++17 -O2 -Wall -Wextra -Wpedantic -Werror -I native -isystem "build/inputs/core" \
+	tests/protocol.cpp native/protocol.cpp -o "build/sanitize/protocol-test"
+g++ -fsanitize=address,undefined -fno-omit-frame-pointer -std=c++17 -O2 -Wall -Wextra -Werror -I native -isystem "build/inputs/core" tests/foundational_protocol.cpp native/protocol.cpp -o "build/sanitize/foundational-protocol-test"
+g++ -fsanitize=address,undefined -fno-omit-frame-pointer -std=c++17 -O2 -Wall -Wextra -Wpedantic -Werror -isystem "build/inputs/core" -isystem "build/inputs/sqlite" \
+	native/fixture.cpp native/protocol.cpp "build/sanitize/sqlite.o" -L "build/sanitize" -locgcore -Wl,-rpath,'$ORIGIN' -pthread -lm -o "build/sanitize/duel-fixture"
+g++ -fsanitize=address,undefined -fno-omit-frame-pointer -std=c++17 -O2 -Wall -Wextra -Werror -Inative -isystem "build/inputs/core" -isystem "build/inputs/sqlite" \
+	native/worker/main.cpp native/protocol.cpp "build/sanitize/sqlite.o" -L "build/sanitize" -locgcore -Wl,-rpath,'$ORIGIN' -pthread -lm -o "build/sanitize/duel-worker"
+"build/sanitize/foundational-protocol-test"
+foundational protocol: 15 layouts, 122 truncated prefixes and invalid flags/seats passed
+python3 qualification/foundational/run.py "build/sanitize/duel-worker" "build/inputs" --output "build/sanitize/foundational.json"
+FND-01 record/replay passed
+FND-02 record/replay passed
+FND-03 record/replay passed
+FND-04 record/replay passed
+FND-05 record/replay passed
+FND-06 record/replay passed
+FND-07 record/replay passed
+FND-08 record/replay passed
+FND-09 record/replay passed
+FND-10 record/replay passed
+FND-11 record/replay passed
+FND-12 record/replay passed
+FND-13 record/replay passed
+FND-14 record/replay passed
+FND-05-N record/replay passed
+FND-06-N record/replay passed
+FND-07-N record/replay passed
+FND-08-N record/replay passed
+FND-09-N record/replay passed
+FND-11-N record/replay passed
+FND-14-N record/replay passed
+python3 qualification/foundational/corrective.py "build/sanitize/duel-worker" "build/inputs" --output "build/sanitize/corrective.json"
+10 corrective groups passed, including 96 rejected profiles
+"build/sanitize/protocol-test"
+protocol: multi-record decoding and malformed-record rejection passed
+bash tests/fixture.sh "build/sanitize/duel-fixture" "build/inputs" "build/sanitize"
+build/inputs/cards.cdb: OK
+winner=0 reason=1 attack=2000 damage=800 integer_responses=16 byte_responses=5 target_response=verified
+winner=0 reason=1 attack=2000 damage=800 integer_responses=16 byte_responses=5 target_response=verified
+7562eebd364c46015a56e51904a4cd4ef0ce37a1f63fb655b30277f076e8e38b  build/sanitize/fixture.S4vedy/record.trace
+8ebc2bd09bed1c12eafc8b43aa786404fda5cebbea52d65de14e652c4c053a5c  build/sanitize/fixture.S4vedy/record.responses
+1727116d40f2fc887c6c0d08900a4b0e0c44875c04954bf2cc937d3a91f9276e  build/sanitize/fixture.S4vedy/record.compat
+fixture: replay, both seat views, protocol coverage, and negative checks passed (build/sanitize/fixture.S4vedy)
+python3 tests/worker.py "build/sanitize/duel-worker" "build/inputs"
+{"version": 1, "wins": 3, "replays_matched": 3, "prefix_decisions": 1, "engine_retry": "passed", "invalid_frames": 4, "private_target_and_reveal": "passed", "response_counts": [21, 4, 21], "trace_sha256": ["101c3d4f920ae6212d2374d84788ed0d23d54581b5f76e42d211962ca06b1a2e", "cff7fd5f1fa6cb48cd66edaadbfa624d462d29f32efcd052d1b282e34c4af5a2", "619c6c7ecf9a20e55129102efc03b926db9db16f09f96fcefa932e8e539e0018"]}
